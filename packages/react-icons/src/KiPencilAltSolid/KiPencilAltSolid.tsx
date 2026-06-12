@@ -15,8 +15,8 @@ const KiPencilAltSolid: FC<ComponentProps<'svg'>> = (props) => {
         fill="currentColor"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M2.40002 7.19999C2.40002 5.87451 3.47454 4.79999 4.80002 4.79999H9.60002C10.2628 4.79999 10.8 5.33725 10.8 5.99999C10.8 6.66274 10.2628 7.19999 9.60002 7.19999H4.80002V19.2H16.8V14.4C16.8 13.7373 17.3373 13.2 18 13.2C18.6628 13.2 19.2 13.7373 19.2 14.4V19.2C19.2 20.5255 18.1255 21.6 16.8 21.6H4.80002C3.47454 21.6 2.40002 20.5255 2.40002 19.2V7.19999Z"
         fill="currentColor"
       />

@@ -15,8 +15,8 @@ const KiCashSolid: FC<ComponentProps<'svg'>> = (props) => {
         fill="currentColor"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M7.20001 12C7.20001 10.6745 8.27452 9.60001 9.60001 9.60001H19.2C20.5255 9.60001 21.6 10.6745 21.6 12V16.8C21.6 18.1255 20.5255 19.2 19.2 19.2H9.60001C8.27452 19.2 7.20001 18.1255 7.20001 16.8V12ZM14.4 16.8C15.7255 16.8 16.8 15.7255 16.8 14.4C16.8 13.0745 15.7255 12 14.4 12C13.0745 12 12 13.0745 12 14.4C12 15.7255 13.0745 16.8 14.4 16.8Z"
         fill="currentColor"
       />

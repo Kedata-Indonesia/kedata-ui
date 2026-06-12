@@ -13,9 +13,9 @@ const KiCheveronLeftOutline: FC<ComponentProps<'svg'>> = (props) => {
       <path
         d="M15 18.9999L7.99998 11.9999L15 4.99994"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

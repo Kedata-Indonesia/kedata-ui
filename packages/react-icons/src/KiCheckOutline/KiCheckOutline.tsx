@@ -13,9 +13,9 @@ const KiCheckOutline: FC<ComponentProps<'svg'>> = (props) => {
       <path
         d="M5.00006 13L9.00006 17L19.0001 7.00001"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -13,9 +13,9 @@ const KiMinusOutline: FC<ComponentProps<'svg'>> = (props) => {
       <path
         d="M18 12.0001H6"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

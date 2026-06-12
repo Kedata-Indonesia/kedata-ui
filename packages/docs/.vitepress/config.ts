@@ -6,7 +6,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   title: 'Kedata UI',
-  description: 'Vue component library by Kedata Indonesia',
+  description: 'Vue and React component library by Kedata Indonesia',
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
@@ -17,7 +17,8 @@ export default defineConfig({
           { text: 'Icon Collections', link: '/assets/icons/collections' },
         ],
       },
-      { text: 'Components', link: '/components/button' },
+      { text: 'Vue', link: '/components/button' },
+      { text: 'React', link: '/react/components/button' },
     ],
     sidebar: [
       {
@@ -83,6 +84,16 @@ export default defineConfig({
           { text: 'Tooltip', link: '/components/tooltip' },
         ],
       },
+      {
+        text: 'React',
+        items: [
+          { text: 'Getting Started', link: '/react/getting-started' },
+          { text: 'Button', link: '/react/components/button' },
+          { text: 'Badge', link: '/react/components/badge' },
+          { text: 'Text Input', link: '/react/components/text-input' },
+          { text: 'Dialog', link: '/react/components/dialog' },
+        ],
+      },
     ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Kedata-Indonesia/kedata-ui' },
@@ -94,15 +105,21 @@ export default defineConfig({
         '@kedataindo/vue/style': join(__dirname, '../../vue/dist/style.css'),
         '@kedataindo/vue': join(__dirname, '../../vue/dist/index.js'),
         '@kedataindo/vue-icons': join(__dirname, '../../vue-icons/dist/index.js'),
+        '@kedataindo/react/style': join(__dirname, '../../react/dist/style.css'),
+        '@kedataindo/react': join(__dirname, '../../react/dist/index.js'),
+        '@kedataindo/react-icons': join(__dirname, '../../react-icons/dist/index.esm.js'),
       },
     },
     ssr: {
       noExternal: [
         '@kedataindo/vue',
         '@kedataindo/vue-icons',
+        '@kedataindo/react',
+        '@kedataindo/react-icons',
         'tailwind-merge',
         'clsx',
         '@zag-js/vue',
+        '@zag-js/react',
         /^@zag-js\/.*/,
       ],
     },

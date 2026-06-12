@@ -31,7 +31,14 @@ const generateIcon = async (icon: string) => {
   svg = svg
     .replace(svgTag, spreadSvgTag)
     .replace('width="24"', 'width="1em"')
-    .replace('height="24"', 'height="1em"');
+    .replace('height="24"', 'height="1em"')
+    .replace(/\b([a-z]+-[a-z]+(?:-[a-z]+)*)=/g, (match: string) => {
+      const attr = match.slice(0, -1);
+      const camelAttr = attr.replace(/-([a-z])/g, (_, letter: string) =>
+        letter.toUpperCase(),
+      );
+      return `${camelAttr}=`;
+    });
 
   const jsCode = `
     import React, { type FC, type ComponentProps } from 'react';

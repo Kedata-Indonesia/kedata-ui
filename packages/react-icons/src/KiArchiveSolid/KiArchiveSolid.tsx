@@ -15,8 +15,8 @@ const KiArchiveSolid: FC<ComponentProps<'svg'>> = (props) => {
         fill="currentColor"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M3.60001 9.60001H20.4V18C20.4 19.3255 19.3255 20.4 18 20.4H6.00001C4.67452 20.4 3.60001 19.3255 3.60001 18V9.60001ZM9.60001 13.2C9.60001 12.5373 10.1373 12 10.8 12H13.2C13.8627 12 14.4 12.5373 14.4 13.2C14.4 13.8627 13.8627 14.4 13.2 14.4H10.8C10.1373 14.4 9.60001 13.8627 9.60001 13.2Z"
         fill="currentColor"
       />

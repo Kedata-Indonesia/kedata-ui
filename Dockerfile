@@ -19,6 +19,7 @@ COPY packages/solid/package.json            ./packages/solid/
 COPY packages/solid-icons/package.json      ./packages/solid-icons/
 COPY packages/solid-modular-form/package.json ./packages/solid-modular-form/
 COPY packages/svg-icons/package.json        ./packages/svg-icons/
+COPY packages/react/package.json            ./packages/react/
 
 # Install all workspace deps
 RUN pnpm install --no-frozen-lockfile
@@ -28,13 +29,17 @@ COPY packages/slots/    ./packages/slots/
 COPY packages/tailwind/ ./packages/tailwind/
 COPY packages/vue/      ./packages/vue/
 COPY packages/vue-icons/ ./packages/vue-icons/
+COPY packages/react/    ./packages/react/
+COPY packages/react-icons/ ./packages/react-icons/
 COPY packages/docs/     ./packages/docs/
 
 # Build packages in order (docs depends on their dist/)
 RUN pnpm --filter @kedataindo/slots build
 RUN pnpm --filter @kedataindo/tailwind build
 RUN pnpm --filter @kedataindo/vue-icons build
+RUN pnpm --filter @kedataindo/react-icons build
 RUN pnpm --filter @kedataindo/vue build
+RUN pnpm --filter @kedataindo/react build
 RUN pnpm --filter @kedataindo/docs build
 
 # ─── Stage 2: Serve ──────────────────────────────────────────────────────────

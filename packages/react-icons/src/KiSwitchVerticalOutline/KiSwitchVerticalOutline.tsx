@@ -13,9 +13,9 @@ const KiSwitchVerticalOutline: FC<ComponentProps<'svg'>> = (props) => {
       <path
         d="M7.00003 16V3.99998M7.00003 3.99998L3.00003 7.99998M7.00003 3.99998L11 7.99998M17 7.99998V20M17 20L21 16M17 20L13 16"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

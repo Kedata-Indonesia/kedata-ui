@@ -13,9 +13,9 @@ const KiArrowUpOutline: FC<ComponentProps<'svg'>> = (props) => {
       <path
         d="M5.00003 10L12 3M12 3L19 10M12 3V21"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

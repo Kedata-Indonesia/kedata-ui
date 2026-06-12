@@ -11,8 +11,8 @@ const KiFolderOpenSolid: FC<ComponentProps<'svg'>> = (props) => {
       {...props}
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M2.40004 7.19999C2.40004 5.8745 3.47456 4.79999 4.80004 4.79999H9.60004L12 7.19999H16.8C18.1255 7.19999 19.2 8.2745 19.2 9.59999V10.8H9.60004C7.61181 10.8 6.00004 12.4118 6.00004 14.4V16.2C6.00004 17.1941 5.19415 18 4.20004 18C3.20593 18 2.40004 17.1941 2.40004 16.2V7.19999Z"
         fill="currentColor"
       />
