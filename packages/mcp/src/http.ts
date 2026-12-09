@@ -69,12 +69,10 @@ export async function main() {
   const handleSessionRequest = async (req: express.Request, res: express.Response) => {
     const sessionId = req.headers['mcp-session-id'] as string | undefined
     if (!sessionId || !transports.streamable[sessionId]) {
-      console.error('Invalid Streamable HTTP request (invalid/missing session ID): ', JSON.stringify(req.body, null, 2))
+      console.error('Invalid Streamable HTTP request: missing or unknown session ID')
       res.status(400).send('Invalid or missing session ID')
       return
     }
-
-    console.log('Handling session request for ID:', sessionId)
 
     const transport = transports.streamable[sessionId]
     await transport.handleRequest(req, res)
