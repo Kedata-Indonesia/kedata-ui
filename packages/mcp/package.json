@@ -1,13 +1,13 @@
 {
   "name": "@kedataindo/mcp",
   "description": "The official MCP server for Kedata UI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "main": "dist/stdio.js",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kedata-Indonesia/kedata-ui",
+    "url": "git+https://github.com/Kedata-Indonesia/kedata-ui.git",
     "directory": "packages/mcp"
   },
   "scripts": {
@@ -16,7 +16,7 @@
     "serve": "tsx --watch src/http.ts"
   },
   "bin": {
-    "kedata-mcp": "./dist/stdio.js"
+    "kedata-mcp": "dist/stdio.js"
   },
   "keywords": [
     "kedata-ui",
@@ -43,6 +43,5 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "express": "5.3.0",
     "zod": "4.6.7"
-  },
-  "private": true
+  }
 }
