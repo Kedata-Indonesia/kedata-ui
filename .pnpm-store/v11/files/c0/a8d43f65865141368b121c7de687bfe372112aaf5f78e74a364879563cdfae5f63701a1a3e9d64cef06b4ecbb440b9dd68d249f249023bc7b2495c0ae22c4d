@@ -1,0 +1,17 @@
+import { extractComponentDescription } from 'storybook/internal/docs-tools';
+import { D as Decorator, S as SolidRenderer } from './public-types-DKKIs2MF.cjs';
+import { ArgTypesEnhancer } from 'storybook/internal/types';
+import 'solid-js';
+
+declare const parameters: {
+    docs: {
+        story: {
+            inline: boolean;
+        };
+        extractComponentDescription: typeof extractComponentDescription;
+    };
+};
+declare const decorators: Decorator[];
+declare const argTypesEnhancers: ArgTypesEnhancer<SolidRenderer>[];
+
+export { argTypesEnhancers, decorators, parameters };

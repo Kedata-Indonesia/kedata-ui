@@ -1,0 +1,3 @@
+import { decodeBasicToken_default } from "./decode-basic-token-SS5jgFdg.es.js";
+
+export { decodeBasicToken_default as default };

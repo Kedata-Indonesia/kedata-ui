@@ -1,0 +1,3 @@
+import { parseEmail_default } from "./parse-email-BEsBgeYH.es.js";
+
+export { parseEmail_default as default };

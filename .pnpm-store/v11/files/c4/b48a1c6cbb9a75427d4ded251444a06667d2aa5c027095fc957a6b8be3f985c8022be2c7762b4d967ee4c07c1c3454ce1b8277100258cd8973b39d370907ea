@@ -1,0 +1,2 @@
+import { toSafeNumber } from "./index.d-C_CA0tZ6.js";
+export { toSafeNumber as default };

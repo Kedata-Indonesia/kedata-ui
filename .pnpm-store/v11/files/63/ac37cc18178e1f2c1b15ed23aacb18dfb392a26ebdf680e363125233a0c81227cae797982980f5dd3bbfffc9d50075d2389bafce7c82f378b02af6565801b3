@@ -1,0 +1,4 @@
+//#region src/omit-props/omitProps.d.ts
+declare const omitProps: <T extends Record<string, any>, K extends keyof T>(obj: T, keys: K[]) => Omit<T, K>;
+//#endregion
+export { omitProps };

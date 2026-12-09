@@ -1,0 +1,7 @@
+import { Ps, Ds } from './chunk-HXWF3STI.mjs';
+import { entry_preview_exports } from './chunk-3K5NEEIO.mjs';
+import './chunk-QUZPS4B6.mjs';
+
+var scope=(()=>{let win;return typeof window<"u"?win=window:typeof globalThis<"u"?win=globalThis:typeof global<"u"?win=global:typeof self<"u"?win=self:win={},win})();var{window:globalWindow}=scope;globalWindow.STORYBOOK_ENV="solid";function setProjectAnnotations(projectAnnotations){return Ps(entry_preview_exports),Ds(projectAnnotations)}
+
+export { setProjectAnnotations };

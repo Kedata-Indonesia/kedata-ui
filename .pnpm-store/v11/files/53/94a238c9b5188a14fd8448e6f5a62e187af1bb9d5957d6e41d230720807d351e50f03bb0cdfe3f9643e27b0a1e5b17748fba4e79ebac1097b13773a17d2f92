@@ -1,0 +1,15 @@
+
+//#region src/default-array/defaultArray.ts
+const ______DO_NOT_EDIT_THIS_ARRAY = [];
+const defaultArray = (value) => {
+	return !!value ? value : ______DO_NOT_EDIT_THIS_ARRAY;
+};
+var defaultArray_default = defaultArray;
+
+//#endregion
+Object.defineProperty(exports, 'defaultArray_default', {
+  enumerable: true,
+  get: function () {
+    return defaultArray_default;
+  }
+});

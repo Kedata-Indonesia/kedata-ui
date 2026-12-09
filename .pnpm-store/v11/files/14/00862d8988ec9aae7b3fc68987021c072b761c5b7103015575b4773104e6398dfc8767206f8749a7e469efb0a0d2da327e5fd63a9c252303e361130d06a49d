@@ -1,0 +1,10 @@
+//#region src/convert-bytes/convertBytes.ts
+const convertBytes = {
+	toKB: (bytes) => bytes / 1024,
+	toMB: (bytes) => bytes / 1024 / 1024,
+	toGB: (bytes) => bytes / 1024 / 1024 / 1024
+};
+var convertBytes_default = convertBytes;
+
+//#endregion
+export { convertBytes_default };

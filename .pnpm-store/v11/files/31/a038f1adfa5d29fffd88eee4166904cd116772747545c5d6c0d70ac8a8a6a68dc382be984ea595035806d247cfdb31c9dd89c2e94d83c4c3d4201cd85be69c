@@ -1,0 +1,3 @@
+const require_default_array = require('./default-array-CKtW5kKE.cjs.js');
+
+module.exports = require_default_array.defaultArray_default;
