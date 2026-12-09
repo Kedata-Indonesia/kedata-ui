@@ -23,7 +23,7 @@ const registeredToolCache = new Map<string, Tool>()
 
 // Startup must never wait on the Kedata API: give ctx a short budget, then
 // register the tool with a degraded (plain string) input schema.
-const STARTUP_CTX_BUDGET_MS = 500
+const STARTUP_CTX_BUDGET_MS = 1_500
 
 let apiWarningShown = false
 
