@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { fetchComponentList, getExample } from '../lib/fetch.js'
+import { componentNameSchema } from '../lib/schema.js'
 import { FRAMEWORKS, type Tool } from '../lib/types.js'
 
 export const getExampleTool: Tool<{ componentList: string[] }> = {
@@ -21,9 +22,9 @@ export const getExampleTool: Tool<{ componentList: string[] }> = {
               'The ID of the example of the component to retrieve. This can be derived from call the list_examples tool.',
             ),
           framework: z.enum(FRAMEWORKS).describe('The framework type.'),
-          component: z
-            .enum(ctx.componentList as [string, ...string[]])
-            .describe('The name of the component to retrieve the example for.'),
+          component: componentNameSchema(ctx?.componentList).describe(
+            'The name of the component to retrieve the example for.',
+          ),
         },
       },
       async ({ framework, component, exampleId }) => {

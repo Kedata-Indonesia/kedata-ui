@@ -11,7 +11,7 @@ export interface Tool<T = unknown> {
   disabled?(config?: ToolConfig): boolean
   exec(
     server: McpServer,
-    opts: { ctx: T; name: string; description: string; config?: ToolConfig },
+    opts: { ctx: T | undefined; name: string; description: string; config?: ToolConfig },
   ): Promise<void> | undefined
 }
 export interface ListExamplesResponse {

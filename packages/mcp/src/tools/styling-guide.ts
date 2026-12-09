@@ -1,5 +1,5 @@
-import { z } from 'zod'
 import { fetchComponentList, getStyleGuide } from '../lib/fetch.js'
+import { componentNameSchema } from '../lib/schema.js'
 import type { Tool } from '../lib/types.js'
 
 export const stylingGuideTool: Tool<{ componentList: string[] }> = {
@@ -16,9 +16,9 @@ export const stylingGuideTool: Tool<{ componentList: string[] }> = {
       {
         description,
         inputSchema: {
-          component: z
-            .enum(ctx.componentList as [string, ...string[]])
-            .describe('The name of the component to retrieve data attributes for.'),
+          component: componentNameSchema(ctx?.componentList).describe(
+            'The name of the component to retrieve data attributes for.',
+          ),
         },
       },
       async ({ component }) => {
