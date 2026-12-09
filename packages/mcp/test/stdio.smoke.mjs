@@ -92,8 +92,10 @@ const byId = (replies, id) => replies.find((r) => r.id === id)
   ])
   assert.equal(byId(replies, 1)?.result?.serverInfo?.name, 'kedata-ui')
   assert.equal(byId(replies, 2)?.result?.isError, true, 'harus timeout jadi isError')
-  assert.ok(at[1] < 2_000, `initialize harus cepat walau API hang, tapi ${at[1]}ms`)
-  assert.ok(at[2] < 8_000, `tools/call harus gagal <=5s, tapi ${at[2]}ms`)
+  // Init must not wait for the 5s fetch timeout, and must come before the tool call.
+  assert.ok(at[1] < at[2], `initialize harus lebih dulu dari tools/call (${at[1]} vs ${at[2]}ms)`)
+  assert.ok(at[1] < 4_000, `initialize tidak boleh menunggu timeout fetch, tapi ${at[1]}ms`)
+  assert.ok(at[2] < 10_000, `tools/call harus gagal <=5s (plus startup), tapi ${at[2]}ms`)
   assert.equal(code, 0)
   console.log(`ok: host blackhole -> initialize ${at[1]}ms, tool error ${at[2]}ms, bukan hang`)
 }

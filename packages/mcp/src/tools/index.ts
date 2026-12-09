@@ -38,10 +38,13 @@ export const initializeTools = async (server: McpServer, config?: ToolConfig) =>
   await Promise.all(
     enabledTools.map(async (tool) => {
       const toolCtx = await withStartupBudget(
-        (tool.ctx?.() ?? Promise.resolve(undefined)).catch((error) => {
-          console.error(`Tool "${tool.name}" context unavailable:`, error instanceof Error ? error.message : error)
-          return undefined
-        }),
+        // Promise.resolve().then keeps a synchronous throw from a ctx() out of startup.
+        Promise.resolve()
+          .then(() => tool.ctx?.())
+          .catch((error) => {
+            console.error(`Tool "${tool.name}" context unavailable:`, error instanceof Error ? error.message : error)
+            return undefined
+          }),
       )
       if (registeredToolCache.has(tool.name)) {
         return

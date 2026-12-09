@@ -24,6 +24,8 @@ const fetchJson = async <T>(path: string, label: string): Promise<T> => {
   return response.json() as Promise<T>
 }
 
+// ponytail: cache lives for the process lifetime (no TTL). Component list is
+// effectively static; add a TTL if the API starts changing it live.
 const componentListCache = new Map<string, Promise<string[]>>()
 
 export const fetchComponentList = (framework: string) => {
