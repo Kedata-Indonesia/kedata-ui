@@ -1,0 +1,16 @@
+import { batch } from 'solid-js';
+import { updateFieldDirty } from './updateFieldDirty';
+import { validateIfRequired } from './validateIfRequired';
+export function handleFieldEvent(form, field, name, event, validationModes, inputValue) {
+    batch(() => {
+        // Update value state
+        field.value.set((prevValue) => field.transform.reduce((current, transformation) => transformation(current, event), inputValue ?? prevValue));
+        // Update touched state
+        field.touched.set(true);
+        form.internal.touched.set(true);
+        // Update dirty state
+        updateFieldDirty(form, field);
+        // Validate value if required
+        validateIfRequired(form, field, name, { on: validationModes });
+    });
+}

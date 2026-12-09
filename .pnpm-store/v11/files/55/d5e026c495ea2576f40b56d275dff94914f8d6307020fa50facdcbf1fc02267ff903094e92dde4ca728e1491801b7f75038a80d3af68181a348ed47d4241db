@@ -1,0 +1,2 @@
+import { delayAsync } from "./index.d-BAPZzm5H.js";
+export { delayAsync as default };

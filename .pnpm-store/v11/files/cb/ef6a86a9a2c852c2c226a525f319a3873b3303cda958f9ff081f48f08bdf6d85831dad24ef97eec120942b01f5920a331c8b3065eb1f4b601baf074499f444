@@ -1,0 +1,7 @@
+//#region src/delay-async/delayAsync.d.ts
+/**
+ * @description Delay for a given amount of time
+ */
+declare const delayAsync: (ms: number) => Promise<null>;
+//#endregion
+export { delayAsync };

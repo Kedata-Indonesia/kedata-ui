@@ -1,0 +1,3 @@
+const require_delay_async = require('./delay-async-Bc_5OP0J.cjs.js');
+
+module.exports = require_delay_async.delayAsync_default;

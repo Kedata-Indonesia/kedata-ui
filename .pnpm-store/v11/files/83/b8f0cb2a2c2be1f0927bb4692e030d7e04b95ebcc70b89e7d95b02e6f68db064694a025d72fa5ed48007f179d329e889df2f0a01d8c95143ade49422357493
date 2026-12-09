@@ -1,0 +1,15 @@
+
+//#region src/is-object-empty/isObjectEmpty.ts
+const isObjectEmpty = (obj) => {
+	if (!obj) return true;
+	return Object.keys(obj).length === 0 && obj.constructor === Object;
+};
+var isObjectEmpty_default = isObjectEmpty;
+
+//#endregion
+Object.defineProperty(exports, 'isObjectEmpty_default', {
+  enumerable: true,
+  get: function () {
+    return isObjectEmpty_default;
+  }
+});

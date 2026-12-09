@@ -1,0 +1,3 @@
+import { isObjectEmpty_default } from "./is-object-empty-XxSLVLEQ.es.js";
+
+export { isObjectEmpty_default as default };

@@ -1,0 +1,2 @@
+import { parseEmail } from "./index.d-DkXHiKBI.js";
+export { parseEmail as default };

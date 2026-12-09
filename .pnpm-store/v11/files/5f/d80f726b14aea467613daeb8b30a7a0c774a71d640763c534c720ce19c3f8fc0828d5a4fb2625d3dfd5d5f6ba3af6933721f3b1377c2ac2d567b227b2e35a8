@@ -1,0 +1,2 @@
+import { tryAsync } from "./index.d-D_Gd5u9L.js";
+export { tryAsync as default };

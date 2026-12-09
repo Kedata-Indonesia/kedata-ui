@@ -1,0 +1,25 @@
+
+//#region src/parse-email/parseEmail.ts
+const parseEmail = (email) => {
+	const isValidEmail = email.includes("@");
+	if (!isValidEmail) return {
+		username: void 0,
+		host: void 0
+	};
+	const result = email.split("@");
+	const username = result[0];
+	const host = result[1];
+	return {
+		username,
+		host
+	};
+};
+var parseEmail_default = parseEmail;
+
+//#endregion
+Object.defineProperty(exports, 'parseEmail_default', {
+  enumerable: true,
+  get: function () {
+    return parseEmail_default;
+  }
+});

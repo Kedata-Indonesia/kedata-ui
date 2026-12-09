@@ -1,0 +1,23 @@
+
+//#region src/try-async/tryAsync.ts
+/**
+* @description
+* Wraps an asynchronous function in a try-catch block, capturing both the result
+* of the function and any potential errors.
+*/
+const tryAsync = async (fn) => {
+	try {
+		return [await fn(), void 0];
+	} catch (err) {
+		return [void 0, err];
+	}
+};
+var tryAsync_default = tryAsync;
+
+//#endregion
+Object.defineProperty(exports, 'tryAsync_default', {
+  enumerable: true,
+  get: function () {
+    return tryAsync_default;
+  }
+});
