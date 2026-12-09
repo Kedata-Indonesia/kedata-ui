@@ -1,0 +1,16 @@
+
+//#region src/get-bytes/getBytes.ts
+const getBytes = {
+	fromKB: (KB) => KB * 1024,
+	fromMB: (MB) => MB * 1024 * getBytes.fromKB(1),
+	fromGB: (GB) => GB * 1024 * getBytes.fromMB(1)
+};
+var getBytes_default = getBytes;
+
+//#endregion
+Object.defineProperty(exports, 'getBytes_default', {
+  enumerable: true,
+  get: function () {
+    return getBytes_default;
+  }
+});

@@ -1,0 +1,50 @@
+import { type Accessor } from "solid-js";
+import { type MaybeAccessor } from "@solid-primitives/utils";
+export type SharedTransitionConfig = {
+    /** Duration in milliseconds used both for enter and exit transitions. */
+    transitionDuration: MaybeAccessor<number>;
+};
+export type SeparateTransitionConfig = {
+    /** Duration in milliseconds used for enter transitions (overrides `transitionDuration` if provided). */
+    enterDuration: MaybeAccessor<number>;
+    /** Duration in milliseconds used for exit transitions (overrides `transitionDuration` if provided). */
+    exitDuration: MaybeAccessor<number>;
+};
+export type Options = (SharedTransitionConfig | SeparateTransitionConfig | (SharedTransitionConfig & SeparateTransitionConfig)) & {
+    /** Opt-in to animating the entering of an element if `isVisible` is `true` during the initial mount. */
+    initialEnter?: boolean;
+};
+/**
+ * The result of {@link createPresence}.
+ */
+export type PresenceResult<TItem> = {
+    /** Should the component be returned from render? */
+    isMounted: Accessor<boolean>;
+    /** The item that is currently mounted. */
+    mountedItem: Accessor<TItem | undefined>;
+    /** Should the component have its visible styles applied? */
+    isVisible: Accessor<boolean>;
+    /** Is the component either entering or exiting currently? */
+    isAnimating: Accessor<boolean>;
+    /** Is the component entering currently? */
+    isEntering: Accessor<boolean>;
+    /** Is the component exiting currently? */
+    isExiting: Accessor<boolean>;
+};
+/**
+ * Utility to animate the presence of an element based on the existence of data or lack thereof.
+ *
+ * @param item a reactive value driving the transition
+ * @param options options to configure the transition, see {@link Options}
+ * @returns an object with reactive accessors representing the state of the transition. See {@link PresenceResult}.
+ *
+ * @see https://github.com/solidjs-community/solid-primitives/tree/main/packages/presence#createPresence
+ *
+ * @example
+ * ```ts
+ * const items = ["foo", "bar", "baz", "qux"];
+ * const [activeItem, setActiveItem] = createSignal(items[0]);
+ * const presence = createPresence(activeItem);
+ * ```
+ */
+export declare function createPresence<TItem>(item: Accessor<TItem | undefined>, options: Options): PresenceResult<TItem>;

@@ -1,0 +1,3 @@
+import { omitProps_default } from "./omit-props-TUFDDl1R.es.js";
+
+export { omitProps_default as default };

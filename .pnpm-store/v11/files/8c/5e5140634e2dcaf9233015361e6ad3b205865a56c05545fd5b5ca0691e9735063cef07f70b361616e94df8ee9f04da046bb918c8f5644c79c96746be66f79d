@@ -1,0 +1,2 @@
+import { omitProps } from "./index.d-BLwQNbG-.js";
+export { omitProps as default };

@@ -1,0 +1,9 @@
+import { untrack } from 'solid-js';
+/**
+ * Validates and submits the form.
+ *
+ * @param form The form to be submitted.
+ */
+export function submit(form) {
+    untrack(() => form.element)?.requestSubmit();
+}

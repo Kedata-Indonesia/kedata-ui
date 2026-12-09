@@ -1,0 +1,9 @@
+//#region src/try-async/tryAsync.d.ts
+/**
+ * @description
+ * Wraps an asynchronous function in a try-catch block, capturing both the result
+ * of the function and any potential errors.
+ */
+declare const tryAsync: <D, E = Error>(fn: () => Promise<D>) => Promise<[D, undefined] | [undefined, E]>;
+//#endregion
+export { tryAsync };
