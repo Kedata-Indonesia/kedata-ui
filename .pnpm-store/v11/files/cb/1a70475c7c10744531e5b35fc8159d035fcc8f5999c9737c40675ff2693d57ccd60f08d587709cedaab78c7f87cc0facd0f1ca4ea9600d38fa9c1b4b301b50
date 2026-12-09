@@ -1,0 +1,3 @@
+const require_to_safe_number = require('./to-safe-number-Bz-vFDUL.cjs.js');
+
+module.exports = require_to_safe_number.toSafeNumber_default;

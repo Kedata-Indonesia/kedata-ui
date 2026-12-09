@@ -1,0 +1,3 @@
+import { defaultArray_default } from "./default-array-DzYIdOr0.es.js";
+
+export { defaultArray_default as default };

@@ -1,0 +1,2 @@
+import { createBasicToken } from "./index.d--ZwCDI7d.js";
+export { createBasicToken as default };

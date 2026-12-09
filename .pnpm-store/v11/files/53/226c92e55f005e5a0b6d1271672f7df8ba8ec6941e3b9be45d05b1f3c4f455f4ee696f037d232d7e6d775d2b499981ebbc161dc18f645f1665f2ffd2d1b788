@@ -1,0 +1,8 @@
+//#region src/omit-props/omitProps.ts
+const omitProps = (obj, keys) => {
+	return Object.fromEntries(Object.entries(obj).filter(([key]) => !keys.includes(key)));
+};
+var omitProps_default = omitProps;
+
+//#endregion
+export { omitProps_default };

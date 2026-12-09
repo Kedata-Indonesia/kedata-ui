@@ -1,0 +1,3 @@
+import { name_initials_default } from "./name-initials-CDrC1D9M.es.js";
+
+export { name_initials_default as default };
