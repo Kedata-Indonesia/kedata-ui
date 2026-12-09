@@ -42,11 +42,11 @@ MIT @ Kedata UI contributors
 
 ## Configuration
 
-The server reads data from the docs API. Default base URL is `http://localhost:3000/api` (the `website` dev server).
-Override with:
+The server reads data from the hosted docs API at `https://dev-ui.kedata.cloud/api` by default. Override with:
 
 ```bash
 KEDATA_MCP_API_BASE=https://<docs-host>/api node dist/stdio.js
 ```
 
-The API must be reachable at startup, because tool schemas are built from the component list.
+If the API is unreachable the server still starts: component tools fall back to plain string schemas and only the data
+calls fail.

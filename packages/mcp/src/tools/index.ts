@@ -1,4 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { API_BASE } from '../lib/fetch.js'
 import type { Tool, ToolConfig } from '../lib/types.js'
 import { getComponentPropsTool } from './get-component-props.js'
 import { getDocsTool } from './get-docs.js'
@@ -24,6 +25,8 @@ const registeredToolCache = new Map<string, Tool>()
 // register the tool with a degraded (plain string) input schema.
 const STARTUP_CTX_BUDGET_MS = 500
 
+let apiWarningShown = false
+
 const withStartupBudget = <T>(request: Promise<T>): Promise<T | undefined> =>
   Promise.race<T | undefined>([
     request,
@@ -42,7 +45,13 @@ export const initializeTools = async (server: McpServer, config?: ToolConfig) =>
         Promise.resolve()
           .then(() => tool.ctx?.())
           .catch((error) => {
-            console.error(`Tool "${tool.name}" context unavailable:`, error instanceof Error ? error.message : error)
+            if (!apiWarningShown) {
+              apiWarningShown = true
+              const reason = error instanceof Error ? error.message : String(error)
+              console.error(
+                `Kedata API unreachable at ${API_BASE} (${reason}); using string schemas. Override with KEDATA_MCP_API_BASE.`,
+              )
+            }
             return undefined
           }),
       )

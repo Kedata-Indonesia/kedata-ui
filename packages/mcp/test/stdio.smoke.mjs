@@ -76,7 +76,7 @@ const byId = (replies, id) => replies.find((r) => r.id === id)
   assert.equal(byId(replies, 2)?.result?.tools?.length, 7, 'semua 7 tool harus terdaftar')
   assert.equal(byId(replies, 3)?.result?.isError, true, 'tool call harus balik isError, bukan crash')
   assert.equal(code, 0, `proses harus keluar normal, dapat ${code}: ${err}`)
-  assert.match(err, /context unavailable/, 'ctx gagal harus dilaporkan di stderr')
+  assert.match(err, /Kedata API unreachable at .*127\.0\.0\.1:9999/, 'ctx gagal harus dilaporkan di stderr')
   console.log('ok: API mati -> initialize + tools/list jalan, tool call isError')
 }
 
