@@ -60,7 +60,8 @@
       "solid-modular-form",
       "react-tailwind",
       "solid-tailwind",
-      "vue-tailwind"
+      "vue-tailwind",
+      "mcp"
     ],
     "releaseTagPattern": "v{version}",
     "changelog": {
