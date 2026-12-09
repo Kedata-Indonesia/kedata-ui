@@ -9,7 +9,7 @@ import type {
   SearchDocsResponse,
 } from './types.js'
 
-const API_BASE = process.env.KEDATA_MCP_API_BASE ?? 'http://localhost:3000/api'
+export const API_BASE = process.env.KEDATA_MCP_API_BASE ?? 'https://dev-ui.kedata.cloud/api'
 const REQUEST_TIMEOUT_MS = 5_000
 
 const fetchJson = async <T>(path: string, label: string): Promise<T> => {
