@@ -1,0 +1,55 @@
+import { defineSemanticTokens, defineTokens } from '@pandacss/dev'
+
+export const brand = {
+  name: 'brand',
+  tokens: defineTokens.colors({
+    light: {
+      '1': { value: '#f5f8ff' },
+      '2': { value: '#edf3ff' },
+      '3': { value: '#dfe9ff' },
+      '4': { value: '#d0ddff' },
+      '5': { value: '#c1d2ff' },
+      '6': { value: '#adc1fb' },
+      '7': { value: '#94abf4' },
+      '8': { value: '#7892ec' },
+      '9': { value: '#3B82F6' },
+      '10': { value: '#2563EB' },
+      '11': { value: '#1D4ED8' },
+      '12': { value: '#172554' },
+    },
+    dark: {
+      '1': { value: '#0b1220' },
+      '2': { value: '#101a2e' },
+      '3': { value: '#162440' },
+      '4': { value: '#1d2f55' },
+      '5': { value: '#243a6b' },
+      '6': { value: '#2c4681' },
+      '7': { value: '#355397' },
+      '8': { value: '#3f61ad' },
+      '9': { value: '#3B82F6' },
+      '10': { value: '#5b95f9' },
+      '11': { value: '#8bb4fc' },
+      '12': { value: '#cddfff' },
+    },
+  }),
+
+  semanticTokens: defineSemanticTokens.colors({
+    '1': { value: { _light: '{colors.brand.light.1}', _dark: '{colors.brand.dark.1}' } },
+    '2': { value: { _light: '{colors.brand.light.2}', _dark: '{colors.brand.dark.2}' } },
+    '3': { value: { _light: '{colors.brand.light.3}', _dark: '{colors.brand.dark.3}' } },
+    '4': { value: { _light: '{colors.brand.light.4}', _dark: '{colors.brand.dark.4}' } },
+    '5': { value: { _light: '{colors.brand.light.5}', _dark: '{colors.brand.dark.5}' } },
+    '6': { value: { _light: '{colors.brand.light.6}', _dark: '{colors.brand.dark.6}' } },
+    '7': { value: { _light: '{colors.brand.light.7}', _dark: '{colors.brand.dark.7}' } },
+    '8': { value: { _light: '{colors.brand.light.8}', _dark: '{colors.brand.dark.8}' } },
+    '9': { value: { _light: '{colors.brand.light.9}', _dark: '{colors.brand.dark.9}' } },
+    '10': { value: { _light: '{colors.brand.light.10}', _dark: '{colors.brand.dark.10}' } },
+    '11': { value: { _light: '{colors.brand.light.11}', _dark: '{colors.brand.dark.11}' } },
+    '12': { value: { _light: '{colors.brand.light.12}', _dark: '{colors.brand.dark.12}' } },
+
+    default: { value: { _light: '{colors.brand.light.9}', _dark: '{colors.brand.dark.9}' } },
+    emphasized: { value: { _light: '{colors.brand.light.10}', _dark: '{colors.brand.dark.10}' } },
+    fg: { value: { _light: 'white', _dark: 'white' } },
+    text: { value: { _light: '{colors.brand.light.11}', _dark: '{colors.brand.dark.11}' } },
+  }),
+}

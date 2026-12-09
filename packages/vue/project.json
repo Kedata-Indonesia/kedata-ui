@@ -11,6 +11,20 @@
         "cwd": "packages/vue",
         "command": "pnpm build"
       }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/vue",
+        "command": "pnpm test:ci"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/vue",
+        "command": "pnpm typecheck"
+      }
     }
   }
 }

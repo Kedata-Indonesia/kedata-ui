@@ -1,21 +1,12 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "target": "es2020",
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "lib": ["es2020", "dom"],
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "declaration": true,
-    "declarationDir": "./dist",
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "jsx": "preserve",
+    "jsxImportSource": "react",
+    "paths": {
+      "styles/*": ["../../.storybook/modules/*"]
+    },
+    "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "**/*.test.tsx", "**/*.stories.tsx"]
+  "include": ["src", "../../.storybook/modules/css-modules.d.ts"]
 }

@@ -1,0 +1,41 @@
+---
+id: llms.txt
+title: LLMs.txt
+description: How to get tools like Cursor, Windsurf, GitHub Copilot, ChatGPT, and Claude to understand Kedata UI.
+---
+
+## What is LLMs.txt?
+
+We support [LLMs.txt](https://llmstxt.org/) files for making the Kedata UI documentation available to large language models
+(LLMs). This feature helps AI tools better understand our component library, its APIs, and usage patterns.
+
+## Available Routes
+
+We provide several LLMs.txt routes to help AI tools access our documentation:
+
+- [llms.txt](/llms.txt) - Contains a structured overview of all components and their documentation
+  links
+- [llms-react.txt](/llms-react.txt) - React-specific documentation and implementation details
+- [llms-solid.txt](/llms-solid.txt) - SolidJS-specific documentation and implementation details
+- [llms-vue.txt](/llms-vue.txt) - Vue-specific documentation and implementation details
+
+## Usage with AI Tools
+
+### Cursor
+
+Use the `@Docs` feature in Cursor to include the LLMs.txt files in your project. This helps Cursor provide more accurate
+code suggestions and documentation for Kedata UI components.
+
+[Read more about @Docs in Cursor](https://docs.cursor.com/context/@-symbols/@-docs)
+
+### Windsurf
+
+Reference the LLMs.txt files using `@` or in your `.windsurfrules` files to enhance Windsurf's understanding of Kedata UI
+components.
+
+[Read more about Windsurf Memories](https://docs.codeium.com/windsurf/memories#memories-and-rules)
+
+### Other AI Tools
+
+Any AI tool that supports LLMs.txt can use these routes to better understand Kedata UI. Simply point your tool to any of
+the routes above based on your framework of choice.

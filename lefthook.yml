@@ -1,0 +1,9 @@
+pre-commit:
+  commands:
+    format:
+      glob: '*.{js,ts,tsx,vue,json,jsonc,md}'
+      run: pnpm prettier {staged_files} --ignore-unknown --write && git update-index --again
+
+    lint:
+      glob: '*.{js,ts,tsx,vue}'
+      run: pnpm biome lint --no-errors-on-unmatched --files-ignore-unknown=true {staged_files} && git update-index --again

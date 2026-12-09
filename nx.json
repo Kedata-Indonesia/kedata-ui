@@ -22,10 +22,7 @@
       "!{projectRoot}/test-setup.[jt]s"
     ],
     "sharedGlobals": [],
-    "storybook": [
-      "default",
-      "{workspaceRoot}/packages/**/*.stories.@(js|jsx|ts|tsx|mdx)"
-    ]
+    "storybook": ["default", "{workspaceRoot}/packages/**/*.stories.@(js|jsx|ts|tsx|mdx)"]
   },
   "plugins": [
     {
@@ -60,7 +57,10 @@
       "vue",
       "solid",
       "solid-icons",
-      "solid-modular-form"
+      "solid-modular-form",
+      "react-tailwind",
+      "solid-tailwind",
+      "vue-tailwind"
     ],
     "releaseTagPattern": "v{version}",
     "changelog": {

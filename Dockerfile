@@ -1,62 +1,40 @@
-# ─── Stage 1: Build ──────────────────────────────────────────────────────────
-FROM node:20-alpine AS builder
+# syntax=docker/dockerfile:1
 
-RUN corepack enable && corepack prepare pnpm@10.10.0 --activate
+FROM node:22-bookworm-slim
+
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PNPM_HOME=/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+
+RUN npm install -g pnpm@11.22.0
 
 WORKDIR /app
 
-# Copy workspace root
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+# Monorepo context: website reads ../packages + ../.storybook at runtime,
+# so the whole repo has to be in the image (see .dockerignore for exclusions).
+COPY . .
 
-# Copy ALL package.json files so pnpm can resolve the full workspace lockfile
-COPY packages/slots/package.json            ./packages/slots/
-COPY packages/tailwind/package.json         ./packages/tailwind/
-COPY packages/vue/package.json              ./packages/vue/
-COPY packages/vue-icons/package.json        ./packages/vue-icons/
-COPY packages/docs/package.json             ./packages/docs/
-COPY packages/react-icons/package.json      ./packages/react-icons/
-COPY packages/solid/package.json            ./packages/solid/
-COPY packages/solid-icons/package.json      ./packages/solid-icons/
-COPY packages/solid-modular-form/package.json ./packages/solid-modular-form/
-COPY packages/svg-icons/package.json        ./packages/svg-icons/
-COPY packages/react/package.json            ./packages/react/
+# --ignore-scripts: root `prepare` runs `lefthook install`, which fails without
+# a .git dir (excluded from the build context). No dependency needs a build
+# script (no `requiresBuild` in the lockfile). Generators run explicitly below.
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store
 
-# Install all workspace deps
-RUN pnpm install --no-frozen-lockfile
+RUN pnpm --dir website exec panda codegen
 
-# Copy source for packages needed by docs
-COPY packages/slots/    ./packages/slots/
-COPY packages/tailwind/ ./packages/tailwind/
-COPY packages/vue/      ./packages/vue/
-COPY packages/vue-icons/ ./packages/vue-icons/
-COPY packages/react/    ./packages/react/
-COPY packages/react-icons/ ./packages/react-icons/
-COPY packages/docs/     ./packages/docs/
+# NEXT_PUBLIC_* values are inlined into the client bundle at build time.
+ARG NEXT_PUBLIC_URL=http://localhost:3000
+ENV NEXT_PUBLIC_URL=$NEXT_PUBLIC_URL
 
-# Build packages in order (docs depends on their dist/)
-RUN pnpm --filter @kedataindo/slots build
-RUN pnpm --filter @kedataindo/tailwind build
-RUN pnpm --filter @kedataindo/vue-icons build
-RUN pnpm --filter @kedataindo/react-icons build
-RUN pnpm --filter @kedataindo/vue build
-RUN pnpm --filter @kedataindo/react build
-RUN pnpm --filter @kedataindo/docs build
+RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @kedataindo/react build \
+ && NODE_OPTIONS=--max-old-space-size=4096 pnpm --dir website build \
+ && rm -rf website/.next/cache
 
-# ─── Stage 2: Serve ──────────────────────────────────────────────────────────
-FROM nginx:alpine AS runner
+EXPOSE 3000
 
-COPY --from=builder /app/packages/docs/.vitepress/dist /usr/share/nginx/html
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
+    CMD node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-# Handle VitePress clean URLs (e.g. /components/button → button.html)
-RUN printf 'server {\n\
-    listen 80;\n\
-    root /usr/share/nginx/html;\n\
-    index index.html;\n\
-    location / {\n\
-        try_files $uri $uri.html $uri/ /404.html;\n\
-    }\n\
-}\n' > /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+# App dir must be passed explicitly: WORKDIR is the repo root, not website/.
+# Direct node bin: `pnpm exec` would eat `-p` (its own --parallel flag).
+CMD ["node", "website/node_modules/next/dist/bin/next", "start", "website", "-H", "0.0.0.0", "-p", "3000"]

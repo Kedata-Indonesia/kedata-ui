@@ -1,11 +1,18 @@
 packages:
   - 'packages/*'
+  - 'templates/*'
+  - 'scripts'
+  - 'website'
 
-nodeLinker: hoisted
+nodeLinker: isolated
 
 linkWorkspacePackages: true
 
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrr8-v49w-3333
+
 overrides:
-  '@storybook/builder-vite': 8.6.7
+  'csstype': 3.2.4
   '@modular-forms/solid': ^0.25.1
   'esbuild': 0.25.0

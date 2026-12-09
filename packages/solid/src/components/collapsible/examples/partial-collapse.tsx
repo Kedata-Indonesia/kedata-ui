@@ -1,0 +1,32 @@
+import { Collapsible } from '@kedataindo/solid/collapsible'
+import { ChevronRightIcon } from 'lucide-solid'
+import styles from 'styles/collapsible.module.css'
+
+export const PartialCollapse = () => (
+  <Collapsible.Root class={styles.Root} collapsedHeight="40px">
+    <Collapsible.Trigger class={styles.Trigger}>
+      Read More
+      <Collapsible.Indicator class={styles.Indicator}>
+        <ChevronRightIcon />
+      </Collapsible.Indicator>
+    </Collapsible.Trigger>
+    <Collapsible.Content class={styles.Content}>
+      <div class={styles.Body}>
+        <p>
+          Kedata UI is a headless component library for building accessible, high-quality UI components for React,
+          Solid, Vue, and Svelte. It provides unstyled, fully accessible components that you can customize to match your
+          design system.
+        </p>
+        <p>
+          Built on top of Zag.js state machines, Kedata UI ensures consistent behavior across all frameworks while
+          giving you complete control over styling. Each component follows WAI-ARIA patterns for accessibility out of
+          the box.
+        </p>
+        <p>
+          Whether you're building a design system from scratch or need reliable primitives for your next project, Kedata
+          UI provides the foundation you need without imposing any visual constraints.
+        </p>
+      </div>
+    </Collapsible.Content>
+  </Collapsible.Root>
+)

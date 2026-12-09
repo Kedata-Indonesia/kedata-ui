@@ -1,0 +1,16 @@
+{
+  "name": "vue-tailwind",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/vue-tailwind/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/vue-tailwind",
+        "command": "pnpm build"
+      }
+    }
+  }
+}
