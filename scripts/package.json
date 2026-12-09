@@ -1,0 +1,37 @@
+{
+  "name": "@kedataindo/scripts",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check:anatomy": "node src/check-anatomy.ts",
+    "check:exports": "node src/check-exports.ts",
+    "check:publish-exports": "node src/check-publish-exports.ts",
+    "check:llms": "node src/check-llms-size.ts",
+    "check:nodes": "node src/check-nodes.ts",
+    "check:zag": "node src/check-zag-versions.ts",
+    "exports:files": "node src/exports-files.ts",
+    "exports:sync": "node src/exports-sync.ts",
+    "document:types": "node src/generate-type-docs.ts",
+    "document:tags": "node src/extend-types-with-tags.ts",
+    "vue:props": "node src/generate-vue-props.ts",
+    "generate-example-registry": "node src/generate-example-registry.ts",
+    "play": "node src/play.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@types/fs-extra": "11.0.4",
+    "@types/node": "26.6.11",
+    "@types/voca": "1.4.6",
+    "find-packages": "10.0.4",
+    "find-up": "8.0.0",
+    "fs-extra": "11.4.1",
+    "glob": "13.0.7",
+    "globby": "16.2.4",
+    "pkg-dir": "9.0.0",
+    "ts-morph": "28.0.0",
+    "ts-pattern": "5.9.2",
+    "typescript": "6.0.3",
+    "voca": "1.4.1"
+  }
+}

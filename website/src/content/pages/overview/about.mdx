@@ -1,0 +1,58 @@
+---
+id: about
+title: About Kedata UI
+description: The headless component library for React, Solid, and Vue
+---
+
+## Motivation
+
+Most popular UI component libraries are designed to work with a specific JavaScript framework. Building UI components
+that work across different JavaScript frameworks presents significant challenges for organizations working with diverse
+technology stacks.
+
+## Solution
+
+Kedata UI provides components for building complex, interactive, and accessible user interfaces across multiple JavaScript
+frameworks. To achieve this, Kedata UI is built on top of [Zag.js](https://zagjs.com), a UI component library powered by
+Finite State Machines. Check out the architecture diagram below for a high-level overview.
+
+<ThemeImage
+  srcLight="/images/architecture_light.svg"
+  srcDark="/images/architecture_dark.svg"
+  alt="Kedata UI high-level architecture"
+  width={1288}
+  height={1052}
+  unoptimized
+/>
+
+The repository ships two layers:
+
+| Package | Role |
+| --- | --- |
+| `@kedataindo/react`, `@kedataindo/solid`, `@kedataindo/vue` | Headless: Zag.js hooks, anatomy, and props getters. No styles. |
+| `@kedataindo/react-tailwind`, `@kedataindo/solid-tailwind`, `@kedataindo/vue-tailwind` | Styled: slots and Tailwind tokens on top of the headless layer. |
+| `@kedataindo/slots`, `@kedataindo/tailwind` | Shared slot recipes and Tailwind preset. |
+| `@kedataindo/mcp` | MCP server that exposes components, props, and design rules to AI agents. |
+
+## FAQ
+
+<Faq />
+
+## Team
+
+Kedata UI is built and maintained by [Kedata Indonesia](https://github.com/Kedata-Indonesia).
+
+## Acknowledgments
+
+We are committed to open source and the power of collaboration. Our work has been inspired by numerous projects and
+individuals who continually drive us to innovate and improve.
+
+- [Zag.js](https://zagjs.com/) - The foundation of this project
+- [Ark UI](https://ark-ui.com/) - Component APIs and documentation structure we build upon
+- [Park UI](https://park-ui.com/) - Styled component demos that inspired our examples
+- [Radix Vue](https://www.radix-vue.com/) - For `useForwardPropsEmits`, which we re-export to build closed Vue
+  components
+
+## License
+
+This project is licensed under the terms of the [MIT license](https://github.com/Kedata-Indonesia/kedata-ui/blob/main/LICENSE).

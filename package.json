@@ -5,14 +5,23 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "pnpm nx run-many --target=build --all"
+    "build": "pnpm --filter './packages/*' build",
+    "lint": "biome lint packages/react/src packages/solid/src",
+    "format": "prettier --write \"**/*.{ts,tsx,vue,json,jsonc,md}\"",
+    "prepare": "lefthook install",
+    "check:anatomy": "pnpm --dir scripts run check:anatomy",
+    "check:publish-exports": "pnpm --dir scripts run check:publish-exports",
+    "check:zag": "pnpm --dir scripts run check:zag",
+    "exports:sync": "pnpm --dir scripts run exports:sync",
+    "generate:examples": "pnpm --dir scripts run generate-example-registry",
+    "web": "pnpm --dir website dev",
+    "web:build": "pnpm --dir website build",
+    "docs": "pnpm --dir website dev",
+    "check:exports": "pnpm --dir scripts run check:exports"
   },
   "author": {
     "name": "PT Kedata Indonesia Digital"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "dependencies": {
     "@internationalized/date": "^3.8.0",
     "@kedata-software/toolkit-js": "^0.1.0",
@@ -34,8 +43,8 @@
     "@zag-js/tooltip": "1.3.2",
     "clsx": "^2.1.1",
     "hex-rgb": "^5.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sweetalert2": "^11.12.4",
     "sweetalert2-react-content": "^5.0.7",
     "tailwind-merge": "^2.3.0",
@@ -55,7 +64,7 @@
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.4.8",
     "@types/node": "^20.14.9",
-    "@types/react": "^18.3.1",
+    "@types/react": "19.3.3",
     "@vitejs/plugin-vue": "^5.2.3",
     "@vitest/coverage-v8": "^1.6.0",
     "@zag-js/types": "1.3.2",
@@ -66,7 +75,7 @@
     "postcss-cli": "^11.0.0",
     "postcss-import": "^16.1.0",
     "postcss-prefixer": "^3.0.0",
-    "prettier": "^3.3.3",
+    "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "^0.6.5",
     "storybook": "^8.6.7",
     "syncpack": "^13.0.3",
@@ -76,17 +85,20 @@
     "typescript": "^5.7.0",
     "vite": "5.4.19",
     "vitest": "1.6.1",
-    "vue-tsc": "^2.2.10"
+    "vue-tsc": "^2.2.10",
+    "@biomejs/biome": "2.6.9",
+    "lefthook": "2.2.4",
+    "@shikijs/langs": "4.6.0",
+    "@shikijs/themes": "4.6.0",
+    "vercel": "65.17.0",
+    "@types/react-dom": "19.3.0"
   },
   "volta": {
     "node": "20.19.0",
     "yarn": "1.22.11"
   },
-  "pnpm": {
-    "auditConfig": {
-      "ignoreGhsas": [
-        "GHSA-mrr8-v49w-3333"
-      ]
-    }
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=20"
   }
 }

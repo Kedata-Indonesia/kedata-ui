@@ -16,7 +16,14 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "packages/react",
-        "command": "pnpm test"
+        "command": "pnpm test:ci"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/react",
+        "command": "pnpm typecheck"
       }
     }
   }

@@ -11,6 +11,20 @@
         "cwd": "packages/solid",
         "command": "pnpm build"
       }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/solid",
+        "command": "pnpm test:ci"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/solid",
+        "command": "pnpm typecheck"
+      }
     }
   }
 }

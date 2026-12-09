@@ -7,3 +7,12 @@ dist
 coverage
 
 .npmrc
+.pnpm-store
+
+.next
+styled-system
+.velite
+*.tsbuildinfo
+.playwright-mcp
+.evidence
+.issue_summary.md

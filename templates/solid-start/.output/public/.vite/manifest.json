@@ -1,0 +1,50 @@
+{
+  "_HttpStatusCode-Ucc3x8Nw.js": {
+    "file": "_build/assets/HttpStatusCode-Ucc3x8Nw.js",
+    "name": "HttpStatusCode"
+  },
+  "_dist-BZSqUaR3.js": {
+    "file": "_build/assets/dist-BZSqUaR3.js",
+    "name": "dist",
+    "imports": ["_web-CiSVXki0.js"]
+  },
+  "_web-CiSVXki0.js": {
+    "file": "_build/assets/web-CiSVXki0.js",
+    "name": "web"
+  },
+  "src/entry-client.tsx": {
+    "file": "_build/assets/entry-client-CI6YAa4Y.js",
+    "name": "entry-client",
+    "src": "src/entry-client.tsx",
+    "isEntry": true,
+    "imports": ["_web-CiSVXki0.js", "_dist-BZSqUaR3.js", "_HttpStatusCode-Ucc3x8Nw.js"],
+    "dynamicImports": [
+      "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
+      "src/routes/about.tsx?pick=default&pick=$css&lang.tsx",
+      "src/routes/index.tsx?pick=default&pick=$css&lang.tsx"
+    ],
+    "css": ["_build/assets/entry-client-CJZsk17_.css"]
+  },
+  "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx": {
+    "file": "_build/assets/_...404_-CYGB4SR3.js",
+    "name": "_...404_",
+    "src": "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
+    "isEntry": true,
+    "imports": ["_web-CiSVXki0.js", "_dist-BZSqUaR3.js", "_HttpStatusCode-Ucc3x8Nw.js"]
+  },
+  "src/routes/about.tsx?pick=default&pick=$css&lang.tsx": {
+    "file": "_build/assets/about-BtPK5v38.js",
+    "name": "about",
+    "src": "src/routes/about.tsx?pick=default&pick=$css&lang.tsx",
+    "isEntry": true,
+    "imports": ["_web-CiSVXki0.js", "_dist-BZSqUaR3.js"]
+  },
+  "src/routes/index.tsx?pick=default&pick=$css&lang.tsx": {
+    "file": "_build/assets/index-CyAKvJz6.js",
+    "name": "index",
+    "src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
+    "isEntry": true,
+    "imports": ["_web-CiSVXki0.js"],
+    "css": ["_build/assets/index-DaFnMo_7.css"]
+  }
+}

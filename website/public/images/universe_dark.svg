@@ -1,0 +1,40 @@
+<svg
+  width="1784"
+  height="356"
+  viewBox="0 0 1784 356"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle
+    opacity="0.5"
+    cx="892"
+    cy="178"
+    r="177"
+    fill="#162440"
+    stroke="#162440"
+    stroke-width="2"
+  />
+  <g opacity="0.5">
+    <circle cx="892" cy="178" r="141" fill="#662314" />
+    <circle cx="892" cy="178" r="140" stroke="white" stroke-opacity="0.03" stroke-width="2" />
+  </g>
+  <g opacity="0.5">
+    <circle cx="892" cy="178" r="99" fill="#2c4681" />
+    <circle cx="892" cy="178" r="98" stroke="white" stroke-opacity="0.07" stroke-width="2" />
+  </g>
+  <circle cx="892" cy="178" r="50" fill="#3f61ad" />
+  <circle cx="892" cy="178" r="49" stroke="white" stroke-opacity="0.21" stroke-width="2" />
+  <g transform="translate(852.64 138.64) scale(0.82)" stroke="white" stroke-width="5.25" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M28 82.4H68L88 48L68 13.6L28 13.6M28 82.4L8 48L28 13.6M28 82.4L35 71.2M28 13.6L35 24.8M61.8 71.2L75.2 48L61.8 24.8M61.8 71.2H35M61.8 71.2H48.6L35.2 48L48.6 24.8L61.8 24.8M35 71.2L21.6 48L35 24.8M35 24.8L61.8 24.8" />
+  </g>
+  <path
+    d="M1784 178L1561.34 178L1535.83 240L1535.83 81L1504.8 178L1070 178"
+    stroke="#162440"
+    stroke-width="2"
+  />
+  <path
+    d="M5.42021e-06 179L222.656 179L248.174 117L248.174 276L279.196 179L714 179"
+    stroke="#162440"
+    stroke-width="2"
+  />
+</svg>

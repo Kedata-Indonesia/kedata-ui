@@ -1,0 +1,16 @@
+{
+  "name": "solid-tailwind",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/solid-tailwind/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/solid-tailwind",
+        "command": "pnpm build"
+      }
+    }
+  }
+}
