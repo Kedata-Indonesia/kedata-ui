@@ -10,9 +10,12 @@ import type {
 } from './types.js'
 
 const API_BASE = process.env.KEDATA_MCP_API_BASE ?? 'http://localhost:3000/api'
+const REQUEST_TIMEOUT_MS = 5_000
 
 const fetchJson = async <T>(path: string, label: string): Promise<T> => {
-  const response = await fetch(`${API_BASE}${path}`)
+  const response = await fetch(`${API_BASE}${path}`, {
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
 
   if (!response.ok) {
     throw new Error(`Failed to fetch ${label}: ${response.status} ${response.statusText}`)
@@ -21,7 +24,23 @@ const fetchJson = async <T>(path: string, label: string): Promise<T> => {
   return response.json() as Promise<T>
 }
 
-export const fetchComponentList = (framework: string) => fetchJson<string[]>(`/types/${framework}`, 'component list')
+const componentListCache = new Map<string, Promise<string[]>>()
+
+export const fetchComponentList = (framework: string) => {
+  const cached = componentListCache.get(framework)
+
+  if (cached) {
+    return cached
+  }
+
+  const request = fetchJson<string[]>(`/types/${framework}`, 'component list')
+
+  // Do not cache failures: the next call retries.
+  request.catch(() => componentListCache.delete(framework))
+  componentListCache.set(framework, request)
+
+  return request
+}
 
 export const listExamples = (framework: string) => fetchJson<ListExamplesResponse>(`/examples/${framework}`, 'examples')
 

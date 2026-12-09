@@ -1,0 +1,99 @@
+// Smoke test: MCP stdio server must answer initialize/tools even when the
+// Kedata API is unreachable, and must fail tool calls instead of crashing.
+// Run: node test/stdio.smoke.mjs
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+
+const INIT = {
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'initialize',
+  params: {
+    protocolVersion: '2024-11-05',
+    capabilities: {},
+    clientInfo: { name: 'smoke', version: '1' },
+  },
+}
+
+const run = (apiBase, calls) =>
+  new Promise((resolve) => {
+    const child = spawn(process.execPath, ['dist/stdio.js'], {
+      env: { ...process.env, KEDATA_MCP_API_BASE: apiBase },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    })
+    const startedAt = Date.now()
+
+    let buffer = ''
+    let err = ''
+    const replies = []
+    const at = {}
+    const expectedIds = new Set([INIT.id, ...calls.filter((c) => c.id).map((c) => c.id)])
+
+    child.stderr.on('data', (d) => (err += d))
+
+    child.stdout.on('data', (chunk) => {
+      buffer += chunk
+      const lines = buffer.split('\n')
+      buffer = lines.pop() ?? ''
+
+      for (const line of lines.filter(Boolean)) {
+        const reply = JSON.parse(line)
+        replies.push(reply)
+        at[reply.id] = Date.now() - startedAt
+      }
+
+      if (expectedIds.size && [...expectedIds].every((id) => id in at)) {
+        expectedIds.clear()
+        child.stdin.end()
+      }
+    })
+
+    const messages = [INIT, { jsonrpc: '2.0', method: 'notifications/initialized' }, ...calls]
+    for (const m of messages) child.stdin.write(`${JSON.stringify(m)}\n`)
+
+    const kill = setTimeout(() => child.kill('SIGKILL'), 30_000)
+    child.on('exit', (code) => {
+      clearTimeout(kill)
+      resolve({ code, err, replies, at })
+    })
+  })
+
+const byId = (replies, id) => replies.find((r) => r.id === id)
+
+// 1. API unreachable (connection refused): server still starts and answers.
+{
+  const { code, err, replies } = await run('http://127.0.0.1:9999/api', [
+    { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
+    {
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: { name: 'list_components', arguments: { framework: 'react' } },
+    },
+  ])
+
+  assert.equal(byId(replies, 1)?.result?.serverInfo?.name, 'kedata-ui', 'initialize harus sukses')
+  assert.equal(byId(replies, 2)?.result?.tools?.length, 7, 'semua 7 tool harus terdaftar')
+  assert.equal(byId(replies, 3)?.result?.isError, true, 'tool call harus balik isError, bukan crash')
+  assert.equal(code, 0, `proses harus keluar normal, dapat ${code}: ${err}`)
+  assert.match(err, /context unavailable/, 'ctx gagal harus dilaporkan di stderr')
+  console.log('ok: API mati -> initialize + tools/list jalan, tool call isError')
+}
+
+// 2. API blackhole (tidak menolak koneksi): tidak boleh menggantung selamanya.
+{
+  const { code, replies, at } = await run('http://10.255.255.1/api', [
+    {
+      jsonrpc: '2.0',
+      id: 2,
+      method: 'tools/call',
+      params: { name: 'list_components', arguments: { framework: 'react' } },
+    },
+  ])
+  assert.equal(byId(replies, 1)?.result?.serverInfo?.name, 'kedata-ui')
+  assert.equal(byId(replies, 2)?.result?.isError, true, 'harus timeout jadi isError')
+  assert.ok(at[1] < 2_000, `initialize harus cepat walau API hang, tapi ${at[1]}ms`)
+  assert.ok(at[2] < 8_000, `tools/call harus gagal <=5s, tapi ${at[2]}ms`)
+  assert.equal(code, 0)
+  console.log(`ok: host blackhole -> initialize ${at[1]}ms, tool error ${at[2]}ms, bukan hang`)
+}

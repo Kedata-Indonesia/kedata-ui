@@ -20,12 +20,29 @@ const tools: Tool[] = [
 
 const registeredToolCache = new Map<string, Tool>()
 
+// Startup must never wait on the Kedata API: give ctx a short budget, then
+// register the tool with a degraded (plain string) input schema.
+const STARTUP_CTX_BUDGET_MS = 500
+
+const withStartupBudget = <T>(request: Promise<T>): Promise<T | undefined> =>
+  Promise.race<T | undefined>([
+    request,
+    new Promise<T | undefined>((resolve) => {
+      setTimeout(() => resolve(undefined), STARTUP_CTX_BUDGET_MS).unref()
+    }),
+  ])
+
 export const initializeTools = async (server: McpServer, config?: ToolConfig) => {
   const enabledTools = tools.filter((tool) => !tool.disabled?.(config))
 
   await Promise.all(
     enabledTools.map(async (tool) => {
-      const toolCtx = await tool.ctx?.()
+      const toolCtx = await withStartupBudget(
+        (tool.ctx?.() ?? Promise.resolve(undefined)).catch((error) => {
+          console.error(`Tool "${tool.name}" context unavailable:`, error instanceof Error ? error.message : error)
+          return undefined
+        }),
+      )
       if (registeredToolCache.has(tool.name)) {
         return
       }
