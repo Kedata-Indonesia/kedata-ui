@@ -17,9 +17,9 @@ overrides:
   '@modular-forms/solid': ^0.25.1
   'esbuild': 0.25.0
 
-onlyBuiltDependencies:
-  - '@swc/core'
-  - esbuild
-  - lefthook
-  - nx
-  - sharp
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  lefthook: true
+  nx: true
+  sharp: true
