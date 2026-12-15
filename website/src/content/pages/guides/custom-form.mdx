@@ -1,0 +1,320 @@
+---
+id: custom-form
+title: Custom Form
+description: Render forms from a JSON schema for React, Vue, Solid, iframe, and Shadow DOM.
+---
+
+`@kedataindo/custom-form` adalah renderer form client-only yang menerima schema object dan menghasilkan form lengkap:
+validasi, conditional logic, formula terhitung, multi-page, repeater, matrix, signature, dan file metadata.
+Tidak ada backend atau database yang dibutuhkan.
+
+## Installation
+
+```bash
+pnpm add @kedataindo/custom-form react
+# pilih satu framework peer:
+# pnpm add @kedataindo/custom-form vue
+# pnpm add @kedataindo/custom-form solid-js
+```
+
+## Quick Start
+
+### React
+
+```tsx
+import type { FormSchemaInput } from '@kedataindo/custom-form'
+import { FormRenderer } from '@kedataindo/custom-form/react'
+
+const schema: FormSchemaInput = {
+  id: 'register',
+  title: 'Pendaftaran',
+  pages: [
+    {
+      id: 'p1',
+      title: 'Data Peserta',
+      fields: [
+        { id: 'name', key: 'name', type: 'text', label: 'Nama', validation: { required: true } },
+        { id: 'email', key: 'email', type: 'email', label: 'Email', validation: { required: true } },
+      ],
+    },
+  ],
+}
+
+export function App() {
+  return (
+    <FormRenderer
+      schema={schema}
+      onSubmit={async (values) => {
+        await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(values),
+        })
+      }}
+    />
+  )
+}
+```
+
+### Vue
+
+Single File Component (`<script setup>`):
+
+```vue
+<script setup lang="ts">
+import type { FormSchemaInput, FormValues } from '@kedataindo/custom-form'
+import { FormRenderer } from '@kedataindo/custom-form/vue'
+
+const schema: FormSchemaInput = {
+  id: 'register',
+  title: 'Pendaftaran',
+  pages: [
+    {
+      id: 'p1',
+      title: 'Data Peserta',
+      fields: [
+        { id: 'name', key: 'name', type: 'text', label: 'Nama', validation: { required: true } },
+        { id: 'email', key: 'email', type: 'email', label: 'Email', validation: { required: true } },
+      ],
+    },
+  ],
+}
+
+async function handleSubmit(values: FormValues) {
+  await fetch('/api/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(values),
+  })
+}
+</script>
+
+<template>
+  <FormRenderer :schema="schema" @submit="handleSubmit" />
+</template>
+```
+
+Atau daftarkan manual lalu pakai di template:
+
+```ts
+import { createApp } from 'vue'
+import App from './App.vue'
+import { FormRenderer } from '@kedataindo/custom-form/vue'
+
+createApp(App).component('FormRenderer', FormRenderer).mount('#app')
+```
+
+Bisa juga tanpa SFC:
+
+```ts
+import { createApp, h } from 'vue'
+import { FormRenderer } from '@kedataindo/custom-form/vue'
+import { schema } from './schema'
+
+createApp({
+  render: () => h(FormRenderer, { schema, onSubmit: (values) => console.log(values) }),
+}).mount('#app')
+```
+
+### Solid
+
+```ts
+import { render } from 'solid-js/web'
+import { FormRenderer } from '@kedataindo/custom-form/solid'
+import { schema } from './schema'
+
+render(
+  () => FormRenderer({ schema, onSubmit: (values) => console.log(values) }),
+  document.getElementById('app')!,
+)
+```
+
+## Schema
+
+Schema memakai `pages` berisi `fields`, plus `rules`, `theme`, dan `settings`.
+
+```ts
+import type { FormSchemaInput } from '@kedataindo/custom-form'
+
+const schema: FormSchemaInput = {
+  id: 'order',
+  title: 'Form Pesanan',
+  description: 'Contoh lengkap',
+  theme: { preset: 'blue', mode: 'light', radius: '0.5rem' },
+  settings: {
+    submitLabel: 'Kirim',
+    successMessage: 'Pesanan diterima.',
+    showProgressBar: true,
+  },
+  pages: [
+    {
+      id: 'items-page',
+      title: 'Item',
+      fields: [
+        {
+          id: 'items',
+          key: 'items',
+          type: 'repeater',
+          label: 'Daftar Item',
+          subFields: [
+            { id: 'item-name', key: 'name', type: 'text', label: 'Nama' },
+            { id: 'item-price', key: 'price', type: 'number', label: 'Harga' },
+            { id: 'item-qty', key: 'qty', type: 'number', label: 'Qty' },
+          ],
+        },
+        {
+          id: 'total',
+          key: 'total',
+          type: 'calculated',
+          label: 'Total',
+          formula: 'ROUND(SUM({items.price} * {items.qty}), 0)',
+        },
+      ],
+    },
+  ],
+  rules: [],
+}
+```
+
+### Field Types
+
+| Type | Keterangan |
+| --- | --- |
+| `text`, `textarea`, `number`, `email`, `phone`, `url`, `date`, `time` | Input dasar |
+| `select`, `radio`, `checkbox`, `switch` | Pilihan |
+| `heading`, `divider` | Elemen layout |
+| `rating`, `scale` | Skor 1-5 / skala min-max |
+| `signature` | Canvas tanda tangan |
+| `file` | Metadata file lokal via `URL.createObjectURL` |
+| `repeater` | Baris dinamis dengan `subFields` |
+| `matrix` | Tabel radio `matrixRows` x `matrixColumns` |
+| `calculated` | Nilai turunan dari `formula` |
+
+Field umum mendukung `label`, `placeholder`, `helpText`, `colSpan` (`3`, `4`, `6`, `12`),
+`defaultValue`, `hiddenByDefault`, `disabledByDefault`, dan `validation`.
+
+```ts
+{
+  id: 'email',
+  key: 'email',
+  type: 'email',
+  label: 'Email',
+  placeholder: 'you@example.com',
+  colSpan: 6,
+  validation: { required: true, minLength: 5, maxLength: 100 },
+}
+```
+
+### Conditional Logic
+
+```ts
+rules: [
+  {
+    id: 'show-company',
+    name: 'Tampilkan perusahaan untuk tiket VIP',
+    match: 'all',
+    conditions: [{ fieldKey: 'ticket', operator: 'equals', value: 'vip' }],
+    actions: [
+      { type: 'show', targetFieldKey: 'company' },
+      { type: 'require', targetFieldKey: 'company' },
+    ],
+  },
+]
+```
+
+Operator: `equals`, `not_equals`, `contains`, `gt`, `lt`, `is_empty`, `is_not_empty`.
+Action: `show`, `hide`, `enable`, `disable`, `require`, `unrequire`.
+
+### Formula
+
+Formula mendukung `+`, `-`, `*`, `/`, `%`, tanda kurung, referensi `{field}`, referensi repeater
+`{items.price}`, dan fungsi `SUM`, `AVG`, `MIN`, `MAX`, `COUNT`, `ROUND`, `ABS`.
+
+```ts
+{
+  id: 'total',
+  key: 'total',
+  type: 'calculated',
+  label: 'Total',
+  formula: 'ROUND(SUM({items.price} * {items.qty}), 0)',
+}
+```
+
+## Core API
+
+```ts
+import { createFormStore, validateForm } from '@kedataindo/custom-form'
+
+const store = createFormStore(schema)
+store.setValue('name', 'Budi')
+store.subscribe((state) => console.log(state.values))
+const valid = store.nextPage()
+await store.submit(async (values) => console.log(values))
+const result = validateForm(store.getState().schema, store.getState().values)
+```
+
+Method store: `setValue`, `setValues`, `addRepeaterRow`, `removeRepeaterRow`, `updateRepeaterRow`,
+`nextPage`, `prevPage`, `goToPage`, `validateCurrentPage`, `submit`, `reset`, `updateSchema`.
+
+## Iframe Embed
+
+Auto-resize memakai `postMessage` dengan pesan `kdf:resize`.
+
+Parent page:
+
+```ts
+import { createIframeResizer } from '@kedataindo/custom-form/iframe'
+
+const iframe = document.querySelector<HTMLIFrameElement>('iframe')!
+const cleanup = createIframeResizer(iframe, {
+  origin: 'https://app.example.com',
+  minHeight: 200,
+})
+```
+
+Child page (`embed.html`) membaca schema dari query `?schema=<encoded JSON>` atau pass langsung:
+
+```ts
+import { mountEmbedPage } from '@kedataindo/custom-form'
+
+const handle = mountEmbedPage({
+  targetOrigin: 'https://app.example.com',
+  onSubmit: (values) => console.log(values),
+})
+```
+
+## Shadow DOM Web Component
+
+```ts
+import { defineKedataForm } from '@kedataindo/custom-form'
+
+defineKedataForm()
+```
+
+```html
+<kedata-form></kedata-form>
+<script type="module">
+  const form = document.querySelector('kedata-form')
+  form.schema = schemaObject
+  form.addEventListener('kdf:submit', (event) => {
+    console.log('submitted', event.detail)
+  })
+</script>
+```
+
+Komponen memakai Shadow DOM, menyuntik style sendiri, dan mengirim event `kdf:submit` dengan `detail` berisi values.
+
+## Runnable Example
+
+Contoh demo lengkap ada di `packages/custom-form/example/` (schema dengan multi-page, repeater, formula, dan logic):
+
+```bash
+pnpm exec vite packages/custom-form/example
+```
+
+Contoh integrasi React, Vue, dan Solid tersedia di `example/react.tsx`, `example/vue.ts`, dan `example/solid.ts`.
+
+## Theme & Styling
+
+Preset tersedia: `zinc`, `slate`, `blue`, `emerald`, `rose`; mode `light` atau `dark`; radius bisa diatur via `theme.radius`.
+Renderer memakai class berawalan `kdf-` dan CSS variables `--kdf-*`, sehingga aman diisolasi di iframe maupun Shadow DOM.

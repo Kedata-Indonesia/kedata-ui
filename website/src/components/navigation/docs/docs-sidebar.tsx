@@ -4,7 +4,6 @@ import { ChevronRightIcon } from 'lucide-react'
 import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { Badge } from '~/components/ui/badge'
 import { Icon } from '~/components/ui/icon'
 import type { SidebarGroup } from '~/lib/sidebar'
 import { recipe } from '../sidebar.recipe'
@@ -52,22 +51,6 @@ export const DocsSidebar = (props: Props) => {
                           className={styles.link}
                         >
                           {item.title}
-                          {item.status && (
-                            <Badge
-                              textTransform="capitalize"
-                              size="sm"
-                              data-status={item.status}
-                              css={{
-                                '&[data-status=new]': {
-                                  bg: 'colorPalette.default',
-                                  color: 'colorPalette.fg',
-                                  borderColor: 'transparent',
-                                },
-                              }}
-                            >
-                              {item.status}
-                            </Badge>
-                          )}
                         </NextLink>
                       </li>
                     )

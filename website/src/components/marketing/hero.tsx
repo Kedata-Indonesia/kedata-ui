@@ -3,7 +3,6 @@ import { Box, Container, HStack, Stack, styled } from 'styled-system/jsx'
 import { Button } from '~/components/ui/button'
 import { Heading } from '~/components/ui/heading'
 import { Text } from '~/components/ui/text'
-import { Announcement } from './annoucement'
 import { ReactIcon, SolidIcon, VueIcon } from './icons'
 
 export const Hero = () => {
@@ -20,7 +19,6 @@ export const Hero = () => {
         <Stack gap={{ base: '6', md: '8' }} maxW="3xl">
           <Stack gap={{ base: '5', md: '6' }}>
             <Stack gap={{ base: '3', md: '4' }}>
-              <Announcement />
               <Heading as="h1" fontWeight="bold" textStyle={{ base: '4xl', md: '6xl' }}>
                 <styled.span color="colorPalette.default">Unstyled</styled.span> UI components for your{' '}
                 <styled.span color="colorPalette.default">Design System</styled.span>

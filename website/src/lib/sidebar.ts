@@ -6,7 +6,6 @@ export interface SidebarItem {
   id: string
   title: string
   slug: string
-  status?: string
 }
 
 export interface SidebarGroup {
@@ -36,7 +35,6 @@ export const getSidebarGroups = (): SidebarGroup[] => {
             id: page.id,
             title: item.title ?? page.title,
             slug: page.slug,
-            status: page.status,
           })
         }
       }

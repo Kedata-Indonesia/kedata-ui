@@ -37,7 +37,7 @@ export const ContactDialog = (props: Props) => {
   }, [open])
 
   const handleSubmit = async (formData: FormData) => {
-    const answer = Number.parseInt(formData.get('captcha') as string)
+    const answer = Number.parseInt(formData.get('captcha') as string, 10)
     if (answer !== num1 + num2) {
       toaster.error({ title: 'Incorrect captcha answer' })
       return

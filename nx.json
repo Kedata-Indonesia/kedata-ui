@@ -61,7 +61,8 @@
       "react-tailwind",
       "solid-tailwind",
       "vue-tailwind",
-      "mcp"
+      "mcp",
+      "custom-form"
     ],
     "releaseTagPattern": "v{version}",
     "changelog": {

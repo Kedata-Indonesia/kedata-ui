@@ -21,6 +21,7 @@ export const sidebarConfig: SidebarGroupConfig[] = [
       { id: 'component-state' },
       { id: 'animation' },
       { id: 'forms' },
+      { id: 'custom-form', title: 'Custom Form' },
       { id: 'ref', title: 'Refs' },
     ],
   },
