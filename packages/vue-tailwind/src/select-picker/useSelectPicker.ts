@@ -55,7 +55,6 @@ const useSelectPicker = (props: SelectPickerProps, models: SelectPickerModels) =
         if (e.code === 'Space') {
           return
         }
-        // @ts-expect-error
         contentApi.onKeydown?.(e)
       },
     } as HTMLAttributes
