@@ -1,3 +1,25 @@
+## 0.4.3 (2026-12-15)
+
+### 🚀 Features
+
+- **custom-form:** add @kedataindo/custom-form package and docs ([c47c8654](https://github.com/Kedata-Indonesia/kedata-ui/commit/c47c8654))
+- **mcp:** make @kedataindo/mcp publishable to npm ([3ca430c2](https://github.com/Kedata-Indonesia/kedata-ui/commit/3ca430c2))
+- **react:** add React component library with docs, icons, and Docker integration ([c302c1a8](https://github.com/Kedata-Indonesia/kedata-ui/commit/c302c1a8))
+
+### 🩹 Fixes
+
+- **mcp:** never block startup on Kedata API availability ([9e63da7a](https://github.com/Kedata-Indonesia/kedata-ui/commit/9e63da7a))
+- **mcp:** harden review findings for startup fix ([004e332e](https://github.com/Kedata-Indonesia/kedata-ui/commit/004e332e))
+- **mcp:** report real package version in serverInfo ([398b6342](https://github.com/Kedata-Indonesia/kedata-ui/commit/398b6342))
+- **mcp:** default to hosted docs API and collapse startup warning ([daed7924](https://github.com/Kedata-Indonesia/kedata-ui/commit/daed7924))
+- **mcp:** widen startup ctx budget for remote default host ([82a8793a](https://github.com/Kedata-Indonesia/kedata-ui/commit/82a8793a))
+- **solid:** bump to 0.4.4 and align @kedataindo/slots to 0.4.5 ([380f48a2](https://github.com/Kedata-Indonesia/kedata-ui/commit/380f48a2))
+- **vue-tailwind:** declare toolkit-js and clsx deps after root cleanup ([76d2006a](https://github.com/Kedata-Indonesia/kedata-ui/commit/76d2006a))
+
+### ❤️ Thank You
+
+- harasya @harasya
+
 ## 0.4.2 (2026-04-17)
 
 ### 🚀 Features
