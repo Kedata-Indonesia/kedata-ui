@@ -16,3 +16,10 @@ overrides:
   'csstype': 3.2.4
   '@modular-forms/solid': ^0.25.1
   'esbuild': 0.25.0
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - lefthook
+  - nx
+  - sharp
