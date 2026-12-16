@@ -1,0 +1,3 @@
+import { getBytes_default } from "./get-bytes-CANKNzJ8.es.js";
+
+export { getBytes_default as default };

@@ -1,0 +1,2 @@
+import { isObjectEmpty } from "./index.d-vhgvSf9f.js";
+export { isObjectEmpty as default };

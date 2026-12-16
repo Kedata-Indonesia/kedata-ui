@@ -1,0 +1,3 @@
+import { defaultObject_default } from "./default-object-D3eWzZpr.es.js";
+
+export { defaultObject_default as default };

@@ -1,0 +1,13 @@
+//#region src/name-initials/nameInitials.d.ts
+/**
+ * @description Generates initials from a given name.
+ *
+ * @example
+ * nameInitials('John Doe'); // JD
+ * nameInitials('John'); // J
+ * nameInitials(''); // ''
+ * nameInitials('John Doe Smith'); // JD
+ */
+declare const nameInitials: (name: string) => string;
+//#endregion
+export { nameInitials };

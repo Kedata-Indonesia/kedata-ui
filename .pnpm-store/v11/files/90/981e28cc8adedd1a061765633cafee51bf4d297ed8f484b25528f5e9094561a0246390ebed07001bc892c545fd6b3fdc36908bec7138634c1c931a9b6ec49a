@@ -1,0 +1,3 @@
+const require_decode_basic_token = require('./decode-basic-token-Dq2LtHoM.cjs.js');
+
+module.exports = require_decode_basic_token.decodeBasicToken_default;

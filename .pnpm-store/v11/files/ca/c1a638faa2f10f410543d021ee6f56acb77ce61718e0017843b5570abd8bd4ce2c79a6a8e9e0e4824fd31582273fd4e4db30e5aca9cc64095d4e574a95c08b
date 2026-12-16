@@ -1,0 +1,11 @@
+//#region src/delay-async/delayAsync.ts
+/**
+* @description Delay for a given amount of time
+*/
+const delayAsync = (ms) => {
+	return new Promise((resolve) => setTimeout(() => resolve(null), ms));
+};
+var delayAsync_default = delayAsync;
+
+//#endregion
+export { delayAsync_default };

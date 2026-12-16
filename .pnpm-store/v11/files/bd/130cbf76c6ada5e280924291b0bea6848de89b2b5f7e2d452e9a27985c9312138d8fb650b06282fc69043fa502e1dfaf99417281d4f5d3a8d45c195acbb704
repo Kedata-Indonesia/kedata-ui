@@ -1,0 +1,4 @@
+//#region src/is-object-empty/isObjectEmpty.d.ts
+declare const isObjectEmpty: (obj?: Record<any, any> | null) => boolean;
+//#endregion
+export { isObjectEmpty };

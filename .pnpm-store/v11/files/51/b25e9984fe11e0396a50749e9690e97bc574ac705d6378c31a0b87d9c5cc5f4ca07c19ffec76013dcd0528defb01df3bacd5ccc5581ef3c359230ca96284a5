@@ -1,0 +1,15 @@
+
+//#region src/default-object/defaultObject.ts
+const ______DO_NOT_EDIT_THIS_OBJECT = {};
+const defaultObject = (value) => {
+	return !!value ? value : ______DO_NOT_EDIT_THIS_OBJECT;
+};
+var defaultObject_default = defaultObject;
+
+//#endregion
+Object.defineProperty(exports, 'defaultObject_default', {
+  enumerable: true,
+  get: function () {
+    return defaultObject_default;
+  }
+});

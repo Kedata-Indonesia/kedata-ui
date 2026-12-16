@@ -1,0 +1,18 @@
+import { PresetProperty } from 'storybook/internal/types';
+import { StorybookConfig } from './index.cjs';
+import '@storybook/builder-vite';
+
+/**
+ * Configures Storybook's internal features.
+ *
+ * @see https://storybook.js.org/docs/api/main-config/main-config-core
+ */
+declare const core: PresetProperty<'core', StorybookConfig>;
+/**
+ * Customize Storybook's Vite setup when using the Vite builder.
+ *
+ * @see https://storybook.js.org/docs/api/main-config/main-config-vite-final
+ */
+declare const viteFinal: StorybookConfig['viteFinal'];
+
+export { core, viteFinal };

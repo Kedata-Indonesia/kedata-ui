@@ -1,0 +1,21 @@
+
+//#region src/create-basic-token/createBasicToken.ts
+/**
+* @description
+* Digunakan untuk membuat basic token. Basic token memiliki format: `username:password` yang di-encode menggunakan base64.
+*/
+const createBasicToken = (params) => {
+	const { username, password } = params;
+	const value = `${username}:${password}`;
+	const base64 = Buffer.from(value).toString("base64");
+	return base64;
+};
+var createBasicToken_default = createBasicToken;
+
+//#endregion
+Object.defineProperty(exports, 'createBasicToken_default', {
+  enumerable: true,
+  get: function () {
+    return createBasicToken_default;
+  }
+});

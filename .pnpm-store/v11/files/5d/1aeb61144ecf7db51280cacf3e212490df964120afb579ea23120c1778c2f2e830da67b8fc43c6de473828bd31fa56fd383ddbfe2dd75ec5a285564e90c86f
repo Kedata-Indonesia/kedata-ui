@@ -1,0 +1,18 @@
+//#region src/decode-basic-token/decodeBasicToken.ts
+/**
+* @description Decode basic token and return username and password. Don't passing `Basic` prefix.
+*/
+const decodeBasicToken = (token) => {
+	if (typeof token !== "string") throw new Error("Token must be a string");
+	const base64 = Buffer.from(token, "base64").toString("utf8");
+	if (!base64.includes(":")) throw new Error("Invalid token format");
+	const [username, ...password] = base64.split(":");
+	return {
+		username,
+		password: password.join(":")
+	};
+};
+var decodeBasicToken_default = decodeBasicToken;
+
+//#endregion
+export { decodeBasicToken_default };

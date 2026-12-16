@@ -1,0 +1,30 @@
+
+//#region src/name-initials/nameInitials.ts
+/**
+* @description Generates initials from a given name.
+*
+* @example
+* nameInitials('John Doe'); // JD
+* nameInitials('John'); // J
+* nameInitials(''); // ''
+* nameInitials('John Doe Smith'); // JD
+*/
+const nameInitials = (name) => {
+	if (!name) return "";
+	const words = name.split(" ", 2);
+	const initials = words.map((word) => word.charAt(0).toUpperCase());
+	return initials.join("");
+};
+var nameInitials_default = nameInitials;
+
+//#endregion
+//#region src/name-initials/index.ts
+var name_initials_default = nameInitials_default;
+
+//#endregion
+Object.defineProperty(exports, 'name_initials_default', {
+  enumerable: true,
+  get: function () {
+    return name_initials_default;
+  }
+});

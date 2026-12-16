@@ -1,0 +1,3 @@
+const require_parse_email = require('./parse-email-DL9SIPkr.cjs.js');
+
+module.exports = require_parse_email.parseEmail_default;

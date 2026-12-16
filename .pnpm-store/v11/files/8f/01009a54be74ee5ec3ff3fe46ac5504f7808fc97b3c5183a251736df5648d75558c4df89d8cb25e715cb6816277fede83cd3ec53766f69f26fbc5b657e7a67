@@ -1,0 +1,2 @@
+import { convertBytes } from "./index.d-B03FWIIK.js";
+export { convertBytes as default };

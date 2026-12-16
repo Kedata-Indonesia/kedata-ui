@@ -1,0 +1,3 @@
+import { dataAttrBoolean_default } from "./data-attr-boolean-C1eKfKtl.es.js";
+
+export { dataAttrBoolean_default as default };

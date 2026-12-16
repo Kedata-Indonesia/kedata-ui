@@ -1,0 +1,3 @@
+const require_name_initials = require('./name-initials-x5r-rgMi.cjs.js');
+
+module.exports = require_name_initials.name_initials_default;

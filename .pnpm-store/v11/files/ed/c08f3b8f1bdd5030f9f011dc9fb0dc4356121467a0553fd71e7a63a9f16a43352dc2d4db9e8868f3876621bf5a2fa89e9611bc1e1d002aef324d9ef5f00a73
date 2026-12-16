@@ -1,0 +1,3 @@
+const require_default_object = require('./default-object-DY8ToeTd.cjs.js');
+
+module.exports = require_default_object.defaultObject_default;

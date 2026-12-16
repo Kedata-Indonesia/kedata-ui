@@ -1,0 +1,15 @@
+
+//#region src/to-safe-number/toSafeNumber.ts
+const toSafeNumber = (value) => {
+	const parsed = +value;
+	return isNaN(parsed) ? 0 : parsed;
+};
+var toSafeNumber_default = toSafeNumber;
+
+//#endregion
+Object.defineProperty(exports, 'toSafeNumber_default', {
+  enumerable: true,
+  get: function () {
+    return toSafeNumber_default;
+  }
+});

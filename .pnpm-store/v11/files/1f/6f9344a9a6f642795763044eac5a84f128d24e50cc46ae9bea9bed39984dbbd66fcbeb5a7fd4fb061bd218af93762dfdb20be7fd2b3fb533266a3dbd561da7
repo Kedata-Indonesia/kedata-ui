@@ -1,0 +1,4 @@
+//#region src/default-array/defaultArray.d.ts
+declare const defaultArray: <T>(value: T[] | undefined | null) => T[];
+//#endregion
+export { defaultArray };

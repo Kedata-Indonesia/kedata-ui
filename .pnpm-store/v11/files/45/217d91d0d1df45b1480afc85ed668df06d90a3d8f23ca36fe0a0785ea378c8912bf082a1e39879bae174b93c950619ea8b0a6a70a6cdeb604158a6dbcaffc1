@@ -1,0 +1,13 @@
+import type { Accessor, Setter } from 'solid-js';
+/**
+ * Value type of signal object.
+ */
+export type Signal<T> = {
+    get: Accessor<T>;
+    set: Setter<T>;
+};
+/**
+ * Creates a simple reactive state with a getter and setter.
+ */
+export declare function createSignal<T>(): Signal<T | undefined>;
+export declare function createSignal<T>(value: T): Signal<T>;

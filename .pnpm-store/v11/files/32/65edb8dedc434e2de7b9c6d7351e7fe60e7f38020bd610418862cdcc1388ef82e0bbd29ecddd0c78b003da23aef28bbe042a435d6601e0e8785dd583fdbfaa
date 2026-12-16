@@ -1,0 +1,7 @@
+//#region src/parse-email/parseEmail.d.ts
+declare const parseEmail: (email: string) => {
+  username: string | undefined;
+  host: string | undefined;
+};
+//#endregion
+export { parseEmail };

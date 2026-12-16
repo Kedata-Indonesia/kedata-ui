@@ -1,0 +1,3 @@
+const require_convert_bytes = require('./convert-bytes-CfzTYb5P.cjs.js');
+
+module.exports = require_convert_bytes.convertBytes_default;

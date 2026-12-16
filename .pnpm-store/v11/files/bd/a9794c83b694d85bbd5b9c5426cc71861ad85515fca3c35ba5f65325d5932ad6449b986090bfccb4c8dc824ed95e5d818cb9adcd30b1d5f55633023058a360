@@ -1,0 +1,10 @@
+//#region src/decode-basic-token/decodeBasicToken.d.ts
+/**
+ * @description Decode basic token and return username and password. Don't passing `Basic` prefix.
+ */
+declare const decodeBasicToken: (token: string) => {
+  username: string;
+  password: string;
+};
+//#endregion
+export { decodeBasicToken };

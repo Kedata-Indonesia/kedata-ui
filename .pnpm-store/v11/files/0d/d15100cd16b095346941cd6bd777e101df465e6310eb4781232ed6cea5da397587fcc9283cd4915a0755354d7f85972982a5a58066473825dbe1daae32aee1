@@ -1,0 +1,3 @@
+const require_get_bytes = require('./get-bytes-D-3jOssd.cjs.js');
+
+module.exports = require_get_bytes.getBytes_default;

@@ -1,0 +1,3 @@
+const require_create_basic_token = require('./create-basic-token-CeNU3p9k.cjs.js');
+
+module.exports = require_create_basic_token.createBasicToken_default;

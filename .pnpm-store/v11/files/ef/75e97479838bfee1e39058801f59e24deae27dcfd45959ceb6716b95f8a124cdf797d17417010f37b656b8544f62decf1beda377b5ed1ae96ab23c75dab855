@@ -1,0 +1,3 @@
+const require_is_object_empty = require('./is-object-empty-D9y_JLAf.cjs.js');
+
+module.exports = require_is_object_empty.isObjectEmpty_default;

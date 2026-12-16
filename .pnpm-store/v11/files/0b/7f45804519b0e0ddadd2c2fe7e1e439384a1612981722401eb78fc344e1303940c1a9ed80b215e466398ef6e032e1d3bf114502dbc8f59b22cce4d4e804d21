@@ -1,0 +1,2 @@
+import { decodeBasicToken } from "./index.d-D4t8ibgB.js";
+export { decodeBasicToken as default };

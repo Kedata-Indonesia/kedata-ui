@@ -1,0 +1,4 @@
+//#region src/default-object/defaultObject.d.ts
+declare const defaultObject: <T>(value: T | undefined | null) => T;
+//#endregion
+export { defaultObject };

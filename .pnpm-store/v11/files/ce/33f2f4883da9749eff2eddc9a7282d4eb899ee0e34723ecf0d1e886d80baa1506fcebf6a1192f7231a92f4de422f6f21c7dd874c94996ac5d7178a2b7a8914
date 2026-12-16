@@ -1,0 +1,2 @@
+import { nameInitials } from "./index.d-VjlThiYy.js";
+export { nameInitials as default };

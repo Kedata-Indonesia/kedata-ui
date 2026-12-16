@@ -1,0 +1,3 @@
+const require_omit_props = require('./omit-props-C164cqyE.cjs.js');
+
+module.exports = require_omit_props.omitProps_default;

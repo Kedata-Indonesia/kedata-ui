@@ -1,0 +1,3 @@
+import { createBasicToken_default } from "./create-basic-token-BCJUXF3N.es.js";
+
+export { createBasicToken_default as default };

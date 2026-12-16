@@ -1,0 +1,9 @@
+//#region src/to-safe-number/toSafeNumber.ts
+const toSafeNumber = (value) => {
+	const parsed = +value;
+	return isNaN(parsed) ? 0 : parsed;
+};
+var toSafeNumber_default = toSafeNumber;
+
+//#endregion
+export { toSafeNumber_default };

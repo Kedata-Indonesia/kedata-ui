@@ -1,0 +1,4 @@
+//#region src/to-safe-number/toSafeNumber.d.ts
+declare const toSafeNumber: (value: string) => number;
+//#endregion
+export { toSafeNumber };
