@@ -506,13 +506,13 @@ importers:
   packages/react-tailwind:
     dependencies:
       '@kedataindo/react-icons':
-        specifier: workspace:*
+        specifier: 0.4.3
         version: link:../react-icons
       '@kedataindo/slots':
-        specifier: workspace:*
+        specifier: 0.4.6
         version: link:../slots
       '@kedataindo/tailwind':
-        specifier: workspace:*
+        specifier: 0.4.3
         version: link:../tailwind
       '@zag-js/accordion':
         specifier: 1.3.2
@@ -624,7 +624,7 @@ importers:
   packages/slots:
     dependencies:
       '@kedataindo/tailwind':
-        specifier: 0.4.2
+        specifier: 0.4.3
         version: link:../tailwind
       clsx:
         specifier: ^2.1.1
@@ -955,13 +955,13 @@ importers:
         specifier: ^0.1.0
         version: 0.1.2(oxc-resolver@11.21.2)(supports-color@10.2.2)(typescript@5.9.3)(vue-tsc@2.2.12(typescript@5.9.2))
       '@kedataindo/slots':
-        specifier: 0.4.5
+        specifier: 0.4.6
         version: link:../slots
       '@kedataindo/solid-icons':
-        specifier: 0.4.2
+        specifier: 0.4.3
         version: link:../solid-icons
       '@kedataindo/tailwind':
-        specifier: 0.4.2
+        specifier: 0.4.3
         version: link:../tailwind
       '@solid-primitives/media':
         specifier: ^2.3.0
@@ -1376,13 +1376,13 @@ importers:
         specifier: ^0.1.0
         version: 0.1.2(oxc-resolver@11.21.2)(supports-color@10.2.2)(typescript@5.9.3)(vue-tsc@2.2.12(typescript@5.9.2))
       '@kedataindo/slots':
-        specifier: 0.4.5
+        specifier: 0.4.6
         version: link:../slots
       '@kedataindo/tailwind':
-        specifier: 0.4.2
+        specifier: 0.4.3
         version: link:../tailwind
       '@kedataindo/vue-icons':
-        specifier: 0.4.4
+        specifier: 0.4.5
         version: link:../vue-icons
       '@zag-js/avatar':
         specifier: 1.3.2
