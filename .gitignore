@@ -14,6 +14,7 @@ styled-system
 .velite
 *.tsbuildinfo
 .playwright-mcp
+.vscode
 .evidence
 .issue_summary.md
 result.json

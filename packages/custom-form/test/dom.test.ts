@@ -139,3 +139,73 @@ describe('dom focus keys', () => {
     container.remove()
   })
 })
+
+describe('progress bar', () => {
+  it('tracks filled input fields and starts empty', () => {
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const handle = mountForm(container, {
+      schema: {
+        id: 'progress',
+        title: 'Progress',
+        settings: { showProgressBar: true },
+        pages: [
+          {
+            id: 'p',
+            title: 'P',
+            fields: [
+              { id: 'a', key: 'a', type: 'text', label: 'A' },
+              { id: 'b', key: 'b', type: 'text', label: 'B' },
+              { id: 'h', key: 'h', type: 'heading', label: 'H' },
+            ],
+          },
+        ],
+      },
+    })
+
+    const bar = () => container.querySelector<HTMLElement>('.kdf-progress-bar')
+    const meta = () => container.querySelector('.kdf-progress-meta')?.textContent
+    expect(bar()?.style.width).toBe('0%')
+    expect(meta()).toBe('0 dari 2 field0%')
+
+    handle.store.setValue('a', 'x')
+    expect(bar()?.style.width).toBe('50%')
+
+    handle.store.setValue('a', '   ')
+    expect(bar()?.style.width).toBe('0%')
+
+    handle.store.setValue('a', 'x')
+    handle.store.setValue('b', 'y')
+    expect(bar()?.style.width).toBe('100%')
+
+    handle.destroy()
+    container.remove()
+  })
+
+  it('counts a selected file as filled', () => {
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const handle = mountForm(container, {
+      schema: {
+        id: 'progress-file',
+        title: 'Progress',
+        settings: { showProgressBar: true },
+        pages: [
+          {
+            id: 'p',
+            title: 'P',
+            fields: [{ id: 'f', key: 'f', type: 'file', label: 'F' }],
+          },
+        ],
+      },
+    })
+
+    const bar = () => container.querySelector<HTMLElement>('.kdf-progress-bar')
+    expect(bar()?.style.width).toBe('0%')
+    handle.store.setValue('f', new File(['x'], 'a.txt'))
+    expect(bar()?.style.width).toBe('100%')
+
+    handle.destroy()
+    container.remove()
+  })
+})

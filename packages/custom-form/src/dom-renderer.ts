@@ -5,6 +5,23 @@ import { createFormStore, type FormStore } from './store'
 import { FORM_STYLES } from './styles'
 import type { FormField, FormSchema, FormSchemaInput, FormStoreState, FormValues } from './types'
 
+const NON_INPUT_TYPES = new Set(['heading', 'divider', 'calculated'])
+
+function hasValue(value: unknown): boolean {
+  if (value === undefined || value === null) return false
+  if (typeof value === 'string') return value.trim() !== ''
+  if (typeof value === 'number') return Number.isFinite(value)
+  if (typeof value === 'boolean') return value
+  if (typeof File !== 'undefined' && value instanceof File) return true
+  if (Array.isArray(value)) {
+    return value.some((item) =>
+      item && typeof item === 'object' ? Object.values(item).some(hasValue) : hasValue(item),
+    )
+  }
+  if (typeof value === 'object') return Object.values(value).some(hasValue)
+  return true
+}
+
 export interface MountFormOptions {
   schema: FormSchemaInput | FormSchema
   initialValues?: FormValues
@@ -115,14 +132,22 @@ export function mountForm(container: HTMLElement | ShadowRoot, options: MountFor
     }
 
     const pages = state.schema.pages
-    if (pages.length > 1 && state.schema.settings.showProgressBar !== false) {
+    const inputFields = pages
+      .flatMap((page) => page.fields)
+      .filter((field) => !NON_INPUT_TYPES.has(field.type) && state.fieldStates[field.key]?.visible !== false)
+    if (inputFields.length > 0 && state.schema.settings.showProgressBar !== false) {
+      const filled = inputFields.filter((field) => hasValue(state.values[field.key])).length
+      const pct = Math.round((filled / inputFields.length) * 100)
       const progress = el('div', 'kdf-progress-wrap')
       const meta = el('div', 'kdf-progress-meta')
-      meta.appendChild(el('span', undefined, `Halaman ${state.currentPageIndex + 1} dari ${pages.length}`))
-      const pct = Math.round(((state.currentPageIndex + 1) / pages.length) * 100)
+      meta.appendChild(el('span', undefined, `${filled} dari ${inputFields.length} field`))
       meta.appendChild(el('span', undefined, `${pct}%`))
       progress.appendChild(meta)
       const track = el('div', 'kdf-progress-track')
+      track.setAttribute('role', 'progressbar')
+      track.setAttribute('aria-valuemin', '0')
+      track.setAttribute('aria-valuemax', '100')
+      track.setAttribute('aria-valuenow', String(pct))
       const bar = el('div', 'kdf-progress-bar')
       bar.style.width = `${pct}%`
       track.appendChild(bar)
