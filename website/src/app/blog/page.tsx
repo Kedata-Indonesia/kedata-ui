@@ -1,78 +1,129 @@
+import { ArrowUpRightIcon } from 'lucide-react'
 import NextLink from 'next/link'
 import { css } from 'styled-system/css'
-import { Box, Container, Flex, Grid, HStack, Stack } from 'styled-system/jsx'
+import { Box, Container, Flex, Grid, Stack } from 'styled-system/jsx'
+import { BlogList } from '~/components/blog-list'
 import { Footer } from '~/components/marketing/footer'
 import { Navbar } from '~/components/marketing/navbar'
 import { Heading } from '~/components/ui/heading'
 import { Text } from '~/components/ui/text'
-import { Card } from '../../components/ui/card'
-import { blogs } from '.velite'
+import { getBlogPostCategory, getBlogPostDate, getBlogPosts } from '~/lib/blog'
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   })
 }
 
-const sortedBlogs = blogs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
 export default async function Page() {
-  return (
-    <Flex
-      direction="column"
-      flex="1"
-      minH="100%"
-      height="100%"
-      position="relative"
-      backgroundImage="url(/images/pattern.svg)"
-      backgroundRepeat="repeat-x"
-    >
-      <Box
-        position="absolute"
-        display={{ base: 'none', sm: 'block' }}
-        inset="0"
-        height="830px"
-        background="radial-gradient(42.48% 42.48% at calc(50% + 100vw / 2) center, #3B82F6 0%, rgba(59, 130, 246, 0) 100%)"
-        filter="blur(282px)"
-        pointerEvents="none"
-      />
-      <Navbar />
-      <Container py={{ base: '16', md: '24' }} maxW="5xl" flex="1">
-        <Stack>
-          <Heading as="h1" size="4xl">
-            Kedata UI Blog
-          </Heading>
-          <Text size="lg" color="fg.muted">
-            This blog is the official source for the updates from the Kedata UI team
-          </Text>
-        </Stack>
+  const posts = await getBlogPosts()
+  const latest = posts[0]
 
-        <Grid columns={{ base: 1, md: 2 }} gap="6" mt="12">
-          {sortedBlogs.map((blog, index) => (
-            <NextLink href={`/blog/${blog.slug}`} key={index}>
-              <Card.Root h="100%">
-                <Card.Header gap="2">
-                  <Card.Title textStyle="xl" _hover={{ textDecoration: 'underline' }}>
-                    {blog.title}
-                  </Card.Title>
-                  <HStack gap="2" className={css({ color: 'fg.muted', textStyle: 'sm' })}>
-                    <Text>{blog.author}</Text>
-                    <span>/</span>
-                    <time dateTime={blog.date}>{formatDate(blog.date)}</time>
-                  </HStack>
-                </Card.Header>
-                <Card.Body>
-                  <Text minH="2lh">{blog.description}</Text>
-                  <Text mt="2" fontWeight="medium" color="colorPalette.default">
-                    Read more
+  const items = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    date: getBlogPostDate(post),
+    category: getBlogPostCategory(post),
+    image: post.cover?.url,
+  }))
+
+  return (
+    <Flex direction="column" flex="1" minH="100%">
+      <Navbar />
+
+      <Box as="section" bg="#0B0F19" color="white" borderBottomWidth="1px" borderColor="white/10">
+        <Container py={{ base: '12', md: '20' }}>
+          <Grid
+            gridTemplateColumns={{ base: '1fr', lg: '1.15fr 0.85fr' }}
+            gap={{ base: '8', lg: '16' }}
+            alignItems={{ lg: 'center' }}
+          >
+            <Stack gap="4">
+              <Text
+                textStyle="sm"
+                fontWeight="semibold"
+                letterSpacing="widest"
+                textTransform="uppercase"
+                color="#60A5FA"
+              >
+                Blog
+              </Text>
+              <Heading
+                as="h1"
+                size={{ base: '3xl', md: '5xl' }}
+                fontWeight="semibold"
+                letterSpacing="tight"
+                color="white"
+              >
+                Notes from the team
+              </Heading>
+              <Text textStyle="lg" color="white/70" maxW="2xl">
+                This blog is the official source for the updates from the Kedata UI team
+              </Text>
+            </Stack>
+
+            {latest && (
+              <Box rounded="2xl" borderWidth="1px" borderColor="white/20" bg="white/5" p={{ base: '6', sm: '7' }}>
+                <Text
+                  textStyle="xs"
+                  fontWeight="semibold"
+                  letterSpacing="widest"
+                  textTransform="uppercase"
+                  color="#60A5FA"
+                >
+                  Latest article
+                </Text>
+                <NextLink href={`/blog/${latest.slug}`} className={`${css({ display: 'block' })} group`}>
+                  <Text
+                    mt="4"
+                    textStyle={{ base: 'lg', sm: 'xl' }}
+                    fontWeight="semibold"
+                    lineHeight="snug"
+                    color="white"
+                    transition="color 0.2s"
+                    _groupHover={{ color: '#60A5FA' }}
+                  >
+                    {latest.title}
                   </Text>
-                </Card.Body>
-              </Card.Root>
-            </NextLink>
-          ))}
-        </Grid>
+                  <Text mt="3" textStyle="xs" textTransform="uppercase" letterSpacing="wide" color="white/50">
+                    {getBlogPostCategory(latest) ?? 'Blog'} · {formatDate(getBlogPostDate(latest))}
+                  </Text>
+                  <Flex
+                    mt="4"
+                    alignItems="center"
+                    gap="1.5"
+                    textStyle="xs"
+                    textTransform="uppercase"
+                    letterSpacing="wide"
+                    color="#60A5FA"
+                  >
+                    Read article <ArrowUpRightIcon size={14} />
+                  </Flex>
+                </NextLink>
+                <Flex
+                  mt="6"
+                  pt="5"
+                  borderTopWidth="1px"
+                  borderColor="white/15"
+                  justifyContent="space-between"
+                  alignItems="baseline"
+                  textStyle="sm"
+                >
+                  <Text textStyle="xs" textTransform="uppercase" letterSpacing="wide" color="white/50">
+                    Articles published
+                  </Text>
+                  <Text color="white/80">{posts.length}</Text>
+                </Flex>
+              </Box>
+            )}
+          </Grid>
+        </Container>
+      </Box>
+
+      <Container maxW="6xl" flex="1">
+        <BlogList items={items} />
       </Container>
 
       <Footer />

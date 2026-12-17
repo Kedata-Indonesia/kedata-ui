@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 import { css } from 'styled-system/css'
 import { Container, Flex, HStack, Stack } from 'styled-system/jsx'
 import { hstack } from 'styled-system/patterns'
+import { prose } from 'styled-system/recipes'
 import { Footer } from '~/components/marketing/footer'
 import { Navbar } from '~/components/marketing/navbar'
 import { Heading } from '~/components/ui/heading'
 import { Text } from '~/components/ui/text'
-import { MDXContent } from '~/mdx-content'
-import { blogs } from '.velite'
+import { getBlogPost, getBlogPostCategory, getBlogPostDate } from '~/lib/blog'
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('en-US', {
@@ -21,11 +21,13 @@ function formatDate(date: string) {
 
 export default async function Page(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params
-  const blog = blogs.find((blog) => blog.slug === slug)
+  const post = await getBlogPost(slug)
 
-  if (!blog) {
+  if (!post) {
     return notFound()
   }
+
+  const date = getBlogPostDate(post)
 
   return (
     <Flex
@@ -56,13 +58,14 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
             Back to Blog
           </Link>
           <Heading as="h1" size="5xl" mt="4">
-            {blog.title}
+            {post.title}
           </Heading>
-          <Text color="fg.muted">{blog.description}</Text>
+          {post.excerpt && <Text color="fg.muted">{post.excerpt}</Text>}
           <HStack mt="4" gap="2" className={css({ color: 'fg.muted' })}>
-            <Text>{blog.author}</Text>
+            {post.authors[0]?.name && <Text>{post.authors[0].name}</Text>}
             <span>/</span>
-            <time dateTime={blog.date}>{formatDate(blog.date)}</time>
+            <time dateTime={date}>{formatDate(date)}</time>
+            {getBlogPostCategory(post) && <span>/ {getBlogPostCategory(post)}</span>}
           </HStack>
         </Stack>
 
@@ -75,9 +78,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
           })}
         />
 
-        <article className={css({ lineHeight: '1.75', color: 'var(--colors-prose-body)' })}>
-          <MDXContent code={blog.code} />
-        </article>
+        <article className={prose({ size: 'base' })} dangerouslySetInnerHTML={{ __html: post.content_html ?? '' }} />
       </Container>
 
       <Footer />
@@ -87,27 +88,31 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const blog = blogs.find((blog) => blog.slug === slug)
-  if (!blog) return {}
+  const post = await getBlogPost(slug)
+  if (!post) return {}
+
+  const title = post.seo?.title ?? post.title
+  const description = post.seo?.description ?? post.excerpt ?? ''
+  const date = getBlogPostDate(post)
+  const ogImage = typeof post.seo?.og_image === 'string' ? post.seo.og_image : post.seo?.og_image?.url
 
   return {
-    title: blog.title,
-    description: blog.description,
+    title,
+    description,
     openGraph: {
       url: `/blog/${slug}`,
-      title: blog.title,
-      description: blog.description,
-      images: '/og-image.png',
+      title,
+      description,
+      images: ogImage ?? '/og-image.png',
       type: 'article',
-      publishedTime: blog.date,
-      authors: [blog.author],
-      tags: blog.tags,
+      publishedTime: date,
+      authors: post.authors.map((author) => author.name),
     },
     twitter: {
       card: 'summary_large_image',
-      title: blog.title,
-      description: blog.description,
-      images: '/og-image.png',
+      title,
+      description,
+      images: ogImage ?? '/og-image.png',
     },
   }
 }
