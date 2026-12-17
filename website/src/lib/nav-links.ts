@@ -26,4 +26,9 @@ export const navLinks: NavLinkItem[] = [
     href: '/blog',
     hrefPrefix: '/blog',
   },
+  {
+    label: 'Studio',
+    href: '/studio',
+    hrefPrefix: '/studio',
+  },
 ]

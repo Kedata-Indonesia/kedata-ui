@@ -193,6 +193,12 @@ const schema: FormSchemaInput = {
 Field umum mendukung `label`, `placeholder`, `helpText`, `colSpan` (`3`, `4`, `6`, `12`),
 `defaultValue`, `hiddenByDefault`, `disabledByDefault`, dan `validation`.
 
+### Progress Bar
+
+Jika `settings.showProgressBar` tidak `false`, form menampilkan progress bar berdasarkan
+jumlah field input yang sudah terisi (field layout dan `calculated` tidak dihitung).
+Progress bar juga tampil untuk form satu halaman.
+
 ```ts
 {
   id: 'email',
