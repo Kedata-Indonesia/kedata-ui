@@ -8,15 +8,7 @@ import { ReactIcon, SolidIcon, VueIcon } from './icons'
 export const Universe = () => {
   return (
     <>
-      <Box
-        backgroundImage={{
-          base: 'url(/images/pattern.svg)',
-          _dark: 'url(/images/pattern_dark.svg)',
-        }}
-        backgroundRepeat="repeat-x"
-        width="full"
-        mt={{ base: '16', md: '16' }}
-      >
+      <Box width="full" mt={{ base: '16', md: '16' }}>
         <Container pt={{ base: '16', md: '40' }}>
           <Heading textAlign="center" textStyle="4xl" maxW="3xl" mx="auto" fontWeight="semibold">
             Driven by <span className={css({ color: 'colorPalette.default' })}>State Machines</span>

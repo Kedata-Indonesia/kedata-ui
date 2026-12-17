@@ -30,15 +30,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
   const date = getBlogPostDate(post)
 
   return (
-    <Flex
-      direction="column"
-      flex="1"
-      minH="100%"
-      height="100%"
-      position="relative"
-      backgroundImage="url(/images/pattern.svg)"
-      backgroundRepeat="repeat-x"
-    >
+    <Flex direction="column" flex="1" minH="100%" height="100%" position="relative">
       <Navbar />
       <Container py={{ base: '16', md: '24' }} maxW="4xl" flex="1">
         <Stack pb="10" gap="3">
