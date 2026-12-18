@@ -1,6 +1,7 @@
-import { z } from 'zod'
 import { fetchComponentList } from '../lib/fetch.js'
-import { FRAMEWORKS, type Tool } from '../lib/types.js'
+import { detectFramework } from '../lib/detect-framework.js'
+import { frameworkSchema } from '../lib/schema.js'
+import type { Tool } from '../lib/types.js'
 
 export const listComponentsTool: Tool<{ componentList: string[] }> = {
   name: 'list_components',
@@ -12,11 +13,11 @@ export const listComponentsTool: Tool<{ componentList: string[] }> = {
       {
         description,
         inputSchema: {
-          framework: z.enum(FRAMEWORKS).describe('The framework type to list components for.'),
+          framework: frameworkSchema,
         },
       },
       async ({ framework }) => {
-        const componentList = await fetchComponentList(framework)
+        const componentList = await fetchComponentList(framework ?? detectFramework())
 
         return {
           content: [

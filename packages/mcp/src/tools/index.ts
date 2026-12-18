@@ -2,14 +2,19 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { API_BASE } from '../lib/fetch.js'
 import type { Tool, ToolConfig } from '../lib/types.js'
 import { getComponentPropsTool } from './get-component-props.js'
+import { getDesignRulesTool } from './get-design-rules.js'
 import { getDocsTool } from './get-docs.js'
 import { getExampleTool } from './get-example.js'
+import { getSetupOptionsTool } from './get-setup-options.js'
+import { getThemeTool } from './get-theme.js'
 import { listComponentsTool } from './list-components.js'
 import { listExamplesTool } from './list-examples.js'
+import { listThemesTool } from './list-themes.js'
 import { searchDocsTool } from './search-docs.js'
 import { stylingGuideTool } from './styling-guide.js'
 
 const tools: Tool[] = [
+  getDesignRulesTool,
   listComponentsTool,
   listExamplesTool,
   getExampleTool,
@@ -17,6 +22,9 @@ const tools: Tool[] = [
   stylingGuideTool,
   searchDocsTool,
   getDocsTool,
+  listThemesTool,
+  getThemeTool,
+  getSetupOptionsTool,
 ]
 
 const registeredToolCache = new Map<string, Tool>()

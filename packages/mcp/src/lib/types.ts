@@ -79,3 +79,4 @@ export interface Example {
 }
 
 export const FRAMEWORKS = ['react', 'vue', 'solid'] as const
+export type Framework = (typeof FRAMEWORKS)[number]

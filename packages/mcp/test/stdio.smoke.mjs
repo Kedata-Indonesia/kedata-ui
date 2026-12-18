@@ -70,11 +70,24 @@ const byId = (replies, id) => replies.find((r) => r.id === id)
       method: 'tools/call',
       params: { name: 'list_components', arguments: { framework: 'react' } },
     },
+    { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_setup_options', arguments: {} } },
+    { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_design_rules', arguments: {} } },
+    {
+      jsonrpc: '2.0',
+      id: 6,
+      method: 'tools/call',
+      params: { name: 'get_theme', arguments: { id: 'violet' } },
+    },
   ])
 
   assert.equal(byId(replies, 1)?.result?.serverInfo?.name, 'kedata-ui', 'initialize harus sukses')
-  assert.equal(byId(replies, 2)?.result?.tools?.length, 7, 'semua 7 tool harus terdaftar')
+  assert.equal(byId(replies, 2)?.result?.tools?.length, 11, 'semua 11 tool harus terdaftar')
   assert.equal(byId(replies, 3)?.result?.isError, true, 'tool call harus balik isError, bukan crash')
+  const setup = byId(replies, 4)?.result?.content?.[0]?.text ?? ''
+  assert.match(setup, /"frameworks"/, 'get_setup_options harus jalan tanpa API')
+  assert.match(byId(replies, 5)?.result?.content?.[0]?.text ?? '', /Color Tokens are Law/, 'get_design_rules embedded')
+  const theme = byId(replies, 6)?.result?.content?.[1]?.text ?? ''
+  assert.match(theme, /--tw-color-palette-500-rgb: 139, 92, 246;/, 'get_theme harus generate CSS RGB')
   assert.equal(code, 0, `proses harus keluar normal, dapat ${code}: ${err}`)
   assert.match(err, /Kedata API unreachable at .*127\.0\.0\.1:9999/, 'ctx gagal harus dilaporkan di stderr')
   console.log('ok: API mati -> initialize + tools/list jalan, tool call isError')

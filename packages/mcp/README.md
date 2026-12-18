@@ -13,6 +13,10 @@ across React, Vue, and Solid.js frameworks.
 
 ## Available Tools
 
+- `get_setup_options` - Frameworks + theme presets to offer the user in a setup prompt
+- `list_themes` / `get_theme` - List and fetch theme presets (palette combinations + ready CSS)
+- `get_design_rules` - Get the mandatory Kedata UI design system rules (tokens, typography, spacing, animation, dark
+  mode)
 - `list_components` - List all Kedata UI components for a framework
 - `list_examples` - Get available examples for a component
 - `get_example` - Retrieve complete example code with dependencies

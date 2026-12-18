@@ -1,7 +1,8 @@
-import { z } from 'zod'
 import { fetchComponentList, getComponentProps } from '../lib/fetch.js'
 import { componentNameSchema } from '../lib/schema.js'
-import { FRAMEWORKS, type Tool } from '../lib/types.js'
+import { detectFramework } from '../lib/detect-framework.js'
+import { frameworkSchema } from '../lib/schema.js'
+import type { Tool } from '../lib/types.js'
 
 export const getComponentPropsTool: Tool<{ componentList: string[] }> = {
   name: 'get_component_props',
@@ -17,12 +18,12 @@ export const getComponentPropsTool: Tool<{ componentList: string[] }> = {
       {
         description,
         inputSchema: {
-          framework: z.enum(FRAMEWORKS).describe('The framework type to get component props for.'),
+          framework: frameworkSchema,
           component: componentNameSchema(ctx?.componentList).describe('The name of the component to get props for.'),
         },
       },
       async ({ framework, component }) => {
-        const componentProps = await getComponentProps({ framework, component })
+        const componentProps = await getComponentProps({ framework: framework ?? detectFramework(), component })
 
         return {
           content: [

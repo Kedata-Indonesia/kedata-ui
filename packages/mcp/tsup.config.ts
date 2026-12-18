@@ -6,4 +6,5 @@ export default defineConfig({
   treeshake: false,
   splitting: false,
   clean: true,
+  loader: { '.md': 'text' },
 })

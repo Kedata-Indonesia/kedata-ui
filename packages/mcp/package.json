@@ -14,7 +14,7 @@
     "build": "tsup && chmod 755 dist/stdio.js",
     "dev": "tsup --watch",
     "serve": "tsx --watch src/http.ts",
-    "test": "pnpm build && node test/stdio.smoke.mjs"
+    "test": "pnpm build && node test/stdio.smoke.mjs && tsx test/unit.ts"
   },
   "bin": {
     "kedata-mcp": "dist/stdio.js"
