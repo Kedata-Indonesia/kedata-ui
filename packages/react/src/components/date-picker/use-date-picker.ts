@@ -21,6 +21,7 @@ export const useDatePicker = (props?: UseDatePickerProps): UseDatePickerReturn =
     locale,
     getRootNode,
     ...props,
+    openOnClick: props?.openOnClick ?? true,
   }
 
   const service = useMachine(datePicker.machine, machineProps)

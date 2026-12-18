@@ -33,6 +33,7 @@ export const useDatePicker = (
       value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
+      openOnClick: localeProps.openOnClick ?? true,
       onFocusChange: (details) => {
         emit?.('focusChange', details)
         emit?.('update:focusedValue', details.focusedValue)

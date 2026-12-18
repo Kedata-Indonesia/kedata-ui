@@ -321,7 +321,7 @@
       },
       "openOnClick": {
         "type": "boolean",
-        "defaultValue": "false",
+        "defaultValue": "true",
         "isRequired": false,
         "description": "Whether to open the calendar when the input is clicked."
       },

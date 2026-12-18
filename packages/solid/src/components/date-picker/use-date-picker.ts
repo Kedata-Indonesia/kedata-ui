@@ -13,13 +13,17 @@ export const useDatePicker = (props?: MaybeAccessor<UseDatePickerProps>): UseDat
   const locale = useLocaleContext()
   const environment = useEnvironmentContext()
 
-  const machineProps = createMemo<datePicker.Props>(() => ({
-    id,
-    dir: locale().dir,
-    locale: locale().locale,
-    getRootNode: environment().getRootNode,
-    ...runIfFn(props),
-  }))
+  const machineProps = createMemo<datePicker.Props>(() => {
+    const localProps = runIfFn(props)
+    return {
+      id,
+      dir: locale().dir,
+      locale: locale().locale,
+      getRootNode: environment().getRootNode,
+      ...localProps,
+      openOnClick: localProps?.openOnClick ?? true,
+    }
+  })
 
   const service = useMachine(datePicker.machine, machineProps)
   return createMemo(() => datePicker.connect(service, normalizeProps))

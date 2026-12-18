@@ -131,7 +131,7 @@ export interface RootProps {
   open?: boolean
   /**
    * Whether to open the calendar when the input is clicked.
-   * @default false
+   * @default true
    */
   openOnClick?: boolean
   /**

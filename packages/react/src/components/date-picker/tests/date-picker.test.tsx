@@ -11,6 +11,22 @@ describe('Date Picker', () => {
     expect(results).toHaveNoViolations()
   })
 
+  it('should open when clicking the input field', async () => {
+    render(<ComponentUnderTest lazyMount />)
+
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('textbox'))
+    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
+  })
+
+  it('should not open on input click when openOnClick is false', async () => {
+    render(<ComponentUnderTest lazyMount openOnClick={false} />)
+
+    await user.click(screen.getByRole('textbox'))
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+  })
+
   it('should be able to lazy mount', async () => {
     render(<ComponentUnderTest lazyMount />)
 

@@ -3,6 +3,31 @@ import { render, screen, waitFor } from '@testing-library/vue'
 import ComponentUnderTest from './date-picker.test.vue'
 
 describe('Date Picker', () => {
+  it('should open when clicking the input field', async () => {
+    render(ComponentUnderTest, {
+      props: {
+        lazyMount: true,
+      },
+    })
+
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('textbox'))
+    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
+  })
+
+  it('should not open on input click when openOnClick is false', async () => {
+    render(ComponentUnderTest, {
+      props: {
+        lazyMount: true,
+        openOnClick: false,
+      },
+    })
+
+    await user.click(screen.getByRole('textbox'))
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+  })
+
   it('should be able to lazy mount', async () => {
     render(ComponentUnderTest, {
       props: {

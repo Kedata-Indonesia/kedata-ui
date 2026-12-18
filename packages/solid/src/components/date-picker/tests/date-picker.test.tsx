@@ -3,6 +3,22 @@ import user from '@testing-library/user-event'
 import { ComponentUnderTest } from './basic.tsx'
 
 describe('Date Picker', () => {
+  it('should open when clicking the input field', async () => {
+    render(() => <ComponentUnderTest lazyMount />)
+
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('textbox'))
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
+  })
+
+  it('should not open on input click when openOnClick is false', async () => {
+    render(() => <ComponentUnderTest lazyMount openOnClick={false} />)
+
+    await user.click(screen.getByRole('textbox'))
+    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+  })
+
   it('should be able to lazy mount', async () => {
     render(() => <ComponentUnderTest lazyMount />)
 
