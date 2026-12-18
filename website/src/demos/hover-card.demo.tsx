@@ -10,7 +10,7 @@ export const Demo = (props: HoverCard.RootProps) => {
   return (
     <HoverCard.Root {...props}>
       <HoverCard.Trigger asChild>
-        <Link href="https://twitter.com/grizzly_codes/">@grizzly_codes</Link>
+        <Link href="https://twitter.com/evanyou/">@evanyou</Link>
       </HoverCard.Trigger>
 
       <HoverCard.Positioner>
@@ -23,10 +23,10 @@ export const Demo = (props: HoverCard.RootProps) => {
             <Stack gap="3">
               <Stack gap="1">
                 <Text size="sm" fontWeight="semibold">
-                  @grizzly_codes
+                  @evanyou
                 </Text>
                 <Text size="sm" color="fg.muted">
-                  Staff Software Engineer working at vivenu GmbH
+                  Creator of Vue.js and Vite
                 </Text>
               </Stack>
               <HStack gap="1" color="fg.subtle">
