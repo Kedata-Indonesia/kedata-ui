@@ -1,6 +1,7 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import type { ComponentType } from 'react'
 import { Flex } from 'styled-system/jsx'
 import { loadExample } from '~/lib/example-loader'
 import './example-preview.css'
@@ -12,42 +13,20 @@ interface Props {
 
 const LoadingSpinner = () => <div className="example-spinner" role="status" aria-label="Loading example" />
 
-function useIsClient() {
-  const [isClient, setIsClient] = useState(false)
-  useEffect(() => setIsClient(true), [])
-  return isClient
-}
-
-/**
- * Wrapper that waits for styles to be applied before showing content.
- * This prevents flash of unstyled content when CSS modules load.
- */
-const StylesReadyWrapper = ({ children }: { children: React.ReactNode }) => {
-  const [isReady, setIsReady] = useState(false)
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setIsReady(true))
-    })
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
-  return (
-    <>
-      {!isReady && <LoadingSpinner />}
-      <div style={{ display: isReady ? 'contents' : 'none' }}>{children}</div>
-    </>
-  )
-}
-
 export const ExamplePreview = (props: Props) => {
   const { component, example } = props
-  const isClient = useIsClient()
+  const [ExampleComponent, setExampleComponent] = useState<ComponentType | null>(null)
 
-  const ExampleComponent = useMemo(() => {
-    if (!isClient) return null
-    return loadExample(component, example)
-  }, [component, example, isClient])
+  useEffect(() => {
+    let cancelled = false
+    void loadExample(component, example).then((resolved) => {
+      if (cancelled) return
+      setExampleComponent(() => resolved)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [component, example])
 
   return (
     <Flex
@@ -62,9 +41,7 @@ export const ExamplePreview = (props: Props) => {
       <Flex justify="center" align="center" direction="column" flex="1" p={{ base: '4', md: '6' }} width="full">
         {ExampleComponent ? (
           <Suspense fallback={<LoadingSpinner />}>
-            <StylesReadyWrapper>
-              <ExampleComponent />
-            </StylesReadyWrapper>
+            <ExampleComponent />
           </Suspense>
         ) : (
           <LoadingSpinner />

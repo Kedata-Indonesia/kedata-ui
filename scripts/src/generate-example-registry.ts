@@ -5,31 +5,6 @@ import prettier from 'prettier'
 
 const rootDir = join(import.meta.dirname, '../..')
 
-/**
- * Convert example file name to PascalCase export name
- * e.g., 'basic.tsx' -> 'Basic', 'root-provider.tsx' -> 'RootProvider'
- */
-function toExportName(fileName: string): string {
-  return fileName
-    .replace('.tsx', '')
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('')
-}
-
-/**
- * Convert file path to a unique import alias
- * e.g., 'menu/examples/basic.tsx' -> 'Menu_Basic'
- */
-function toImportAlias(componentName: string, exampleName: string): string {
-  const component = componentName
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('')
-  const example = toExportName(exampleName)
-  return `${component}_${example}`
-}
-
 const main = async () => {
   // Find all example files in React components
   const exampleFiles = await globby(['packages/react/src/components/*/examples/*.tsx'], {
@@ -49,7 +24,6 @@ const main = async () => {
   const allFiles = [...exampleFiles, ...nestedExampleFiles, ...providerExampleFiles]
 
   // Group by component
-  const imports: string[] = []
   const registryEntries: string[] = []
 
   for (const file of allFiles.sort()) {
@@ -84,12 +58,6 @@ const main = async () => {
       exampleKey = `${subFolder}/${exampleFileName.replace('.tsx', '')}`
     }
 
-    // Use namespace import to avoid export name guessing
-    const importAlias = toImportAlias(
-      componentName + (exampleKey.includes('/') ? '-' + exampleKey.split('/')[0] : ''),
-      exampleFileName,
-    )
-
     // @examples is configured in next.config.mjs and website/tsconfig.json, and resolves
     // against both packages/react/src/components and packages/react/src/providers.
     let importPath: string
@@ -110,9 +78,8 @@ const main = async () => {
       importPath = `@examples/${rest}`
     }
 
-    // Use namespace import (import * as X) to get all exports
-    imports.push(`import * as ${importAlias} from '${importPath}'`)
-    registryEntries.push(`  '${componentName}/${exampleKey}': ${importAlias}`)
+    // Lazily load each example so a page only ships the examples it renders.
+    registryEntries.push(`  '${componentName}/${exampleKey}': () => import('${importPath}')`)
   }
 
   // Generate the registry file
@@ -122,13 +89,11 @@ const main = async () => {
 
 import type { ComponentType } from 'react'
 
-${imports.join('\n')}
-
-// Registry maps example keys to their module namespace
-// Each module is imported as a namespace (import * as X) to handle varying export names
+// Registry maps example keys to lazy module loaders.
+// Each module resolves to a namespace object handling varying export names.
 type ExampleModule = Record<string, unknown>
 
-const exampleModules: Record<string, ExampleModule> = {
+const exampleModules: Record<string, () => Promise<ExampleModule>> = {
 ${registryEntries.join(',\n')}
 }
 
@@ -149,10 +114,10 @@ function getComponentFromModule(mod: ExampleModule): ComponentType | undefined {
 /**
  * Get an example component by component name and example id
  */
-export function getExample(component: string, example: string): ComponentType | undefined {
-  const mod = exampleModules[\`\${component}/\${example}\`]
-  if (!mod) return undefined
-  return getComponentFromModule(mod)
+export async function getExample(component: string, example: string): Promise<ComponentType | undefined> {
+  const loader = exampleModules[\`\${component}/\${example}\`]
+  if (!loader) return undefined
+  return getComponentFromModule(await loader())
 }
 
 /**

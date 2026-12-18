@@ -1,7 +1,3 @@
-import { openInStackblitzReact } from './stackblitz-react'
-import { openInStackblitzSolid } from './stackblitz-solid'
-import { openInStackblitzVue } from './stackblitz-vue'
-
 export type Framework = 'react' | 'solid' | 'vue'
 
 export interface StackblitzOptions {
@@ -13,12 +9,12 @@ export interface StackblitzOptions {
   component: string
 }
 
-const handlers: Record<Framework, (opts: StackblitzOptions) => void> = {
-  react: openInStackblitzReact,
-  solid: openInStackblitzSolid,
-  vue: openInStackblitzVue,
+const handlers: Record<Framework, (opts: StackblitzOptions) => Promise<void>> = {
+  react: async (opts) => (await import('./stackblitz-react')).openInStackblitzReact(opts),
+  solid: async (opts) => (await import('./stackblitz-solid')).openInStackblitzSolid(opts),
+  vue: async (opts) => (await import('./stackblitz-vue')).openInStackblitzVue(opts),
 }
 
 export const openInStackblitz = (framework: Framework, opts: StackblitzOptions): void => {
-  handlers[framework]?.(opts)
+  void handlers[framework]?.(opts)
 }

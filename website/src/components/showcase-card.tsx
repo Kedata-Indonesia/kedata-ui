@@ -17,6 +17,8 @@ export const ShowcaseCard = ({ data }: ShowcaseCardProps) => {
             <styled.img
               src={data.image}
               alt={data.title}
+              htmlWidth={1200}
+              htmlHeight={630}
               borderRadius="l2"
               minH="8rem"
               aspectRatio="16 / 9"

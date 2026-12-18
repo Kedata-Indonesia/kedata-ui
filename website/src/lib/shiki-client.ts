@@ -4,47 +4,35 @@ import { transformerNotationHighlight } from '@shikijs/transformers'
 import type { HighlighterCore } from 'shiki/core'
 
 let highlighterPromise: Promise<HighlighterCore> | null = null
+const loadedLangs = new Set<SupportedLang>()
 
 export type SupportedLang = 'tsx' | 'vue' | 'typescript' | 'javascript' | 'bash' | 'json' | 'css'
 
+const langLoaders: Record<SupportedLang, () => Promise<{ default: unknown }>> = {
+  typescript: () => import('@shikijs/langs/typescript'),
+  tsx: () => import('@shikijs/langs/tsx'),
+  vue: () => import('@shikijs/langs/vue'),
+  json: () => import('@shikijs/langs/json'),
+  bash: () => import('@shikijs/langs/bash'),
+  css: () => import('@shikijs/langs/css'),
+  javascript: () => import('@shikijs/langs/javascript'),
+}
+
 async function createHighlighter(): Promise<HighlighterCore> {
-  const [
-    { createHighlighterCore },
-    { createJavaScriptRegexEngine },
-    theme,
-    langTypescript,
-    langTsx,
-    langVue,
-    langJson,
-    langBash,
-    langCss,
-  ] = await Promise.all([
+  const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, theme] = await Promise.all([
     import('shiki/core'),
     import('shiki/engine/javascript'),
     import('@shikijs/themes/github-dark-default'),
-    import('@shikijs/langs/typescript'),
-    import('@shikijs/langs/tsx'),
-    import('@shikijs/langs/vue'),
-    import('@shikijs/langs/json'),
-    import('@shikijs/langs/bash'),
-    import('@shikijs/langs/css'),
   ])
 
   return createHighlighterCore({
     themes: [theme.default],
-    langs: [
-      langTypescript.default,
-      langTsx.default,
-      langVue.default,
-      langJson.default,
-      langBash.default,
-      langCss.default,
-    ],
+    langs: [],
     engine: createJavaScriptRegexEngine(),
   })
 }
 
-export function getClientHighlighter(): Promise<HighlighterCore> {
+function getClientHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter()
   }
@@ -53,6 +41,13 @@ export function getClientHighlighter(): Promise<HighlighterCore> {
 
 export async function highlightCode(code: string, lang: SupportedLang): Promise<string> {
   const highlighter = await getClientHighlighter()
+
+  if (!loadedLangs.has(lang)) {
+    const mod = await langLoaders[lang]()
+    await highlighter.loadLanguage(mod.default as never)
+    loadedLangs.add(lang)
+  }
+
   return highlighter.codeToHtml(code, {
     lang,
     theme: 'github-dark-default',

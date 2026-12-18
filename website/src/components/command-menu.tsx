@@ -89,11 +89,6 @@ export const CommandMenu = (props: Props) => {
   }, [ensureSearchData])
 
   useEffect(() => {
-    const timer = window.setTimeout(ensureSearchData, 250)
-    return () => window.clearTimeout(timer)
-  }, [ensureSearchData])
-
-  useEffect(() => {
     if (open) ensureSearchData()
   }, [open, ensureSearchData])
 

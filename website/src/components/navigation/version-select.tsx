@@ -31,6 +31,7 @@ export const VersionSelect = (props: Props) => {
     >
       <Select.Control py={{ base: '1', md: '0' }}>
         <Select.Trigger
+          aria-label="Select version"
           css={{
             color: 'fg.muted',
             fontWeight: 'medium',

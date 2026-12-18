@@ -1,6 +1,7 @@
 'use client'
 
-import { Portal, useDialog } from '@kedataindo/react'
+import { useDialog } from '@kedataindo/react/dialog'
+import { Portal } from '@kedataindo/react/portal'
 import { SiGithub } from '@icons-pack/react-simple-icons'
 import { AlignRightIcon, XIcon } from 'lucide-react'
 import NextLink from 'next/link'

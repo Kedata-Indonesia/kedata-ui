@@ -1,6 +1,6 @@
 'use client'
 
-import { useTabsContext } from '@kedataindo/react'
+import { useTabsContext } from '@kedataindo/react/tabs'
 import { SiStackblitz } from '@icons-pack/react-simple-icons'
 import { css } from 'styled-system/css'
 import { Box } from 'styled-system/jsx'

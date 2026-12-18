@@ -1,5 +1,5 @@
 import { Braces, Keyboard, Orbit, Paintbrush } from 'lucide-react'
-import { Container, Flex, Grid, Stack } from 'styled-system/jsx'
+import { Container, Flex, Grid, Stack, styled } from 'styled-system/jsx'
 import { Heading } from '~/components/ui/heading'
 import { Text } from '~/components/ui/text'
 import { CodeExamples } from './code-examples'
@@ -30,6 +30,7 @@ const features = [
 export const Highlights = () => {
   return (
     <Container py={{ base: '16', md: '24' }}>
+      <styled.h2 srOnly>Key features</styled.h2>
       <Grid columns={{ base: 1, md: 2 }} gap={{ base: '8', lg: '24' }}>
         <Grid
           columns={{ base: 1, sm: 2 }}

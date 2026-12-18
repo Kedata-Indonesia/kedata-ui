@@ -1,5 +1,5 @@
 'use client'
-import { useTreeViewNodeContext } from '@kedataindo/react'
+import { useTreeViewNodeContext } from '@kedataindo/react/tree-view'
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from 'lucide-react'
 import { forwardRef } from 'react'
 import * as ArkTreeView from './primitives/tree-view'

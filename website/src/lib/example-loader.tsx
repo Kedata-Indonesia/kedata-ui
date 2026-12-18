@@ -18,16 +18,15 @@ export function hasExample(component: string, example: string): boolean {
 }
 
 /**
- * Load an example component using static imports from the registry
- * This ensures React context is shared across all examples (no module isolation)
+ * Load an example component lazily
  */
-export function loadExample(component: string, example: string): ComponentType | null {
+export function loadExample(component: string, example: string): Promise<ComponentType | null> {
   // Handle special cases for progress variants
   if (component === 'progress-circular') {
-    return getExample('progress', `circular/${example}`) ?? null
+    return getExample('progress', `circular/${example}`).then((c) => c ?? null)
   }
   if (component === 'progress-linear') {
-    return getExample('progress', `linear/${example}`) ?? null
+    return getExample('progress', `linear/${example}`).then((c) => c ?? null)
   }
-  return getExample(component, example) ?? null
+  return getExample(component, example).then((c) => c ?? null)
 }

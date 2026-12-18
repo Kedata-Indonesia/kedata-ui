@@ -40,7 +40,11 @@ export default function RootLayout(props: PropsWithChildren) {
   return (
     <html lang="en" className={cx(wixMadeforText.variable, roboto.variable)} suppressHydrationWarning>
       <head>
-        <Script src="https://plausible.io/js/plausible.js" data-domain={new URL(getPublicUrl()).hostname} />
+        <Script
+          src="https://plausible.io/js/plausible.js"
+          data-domain={new URL(getPublicUrl()).hostname}
+          strategy="afterInteractive"
+        />
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider attribute="class">

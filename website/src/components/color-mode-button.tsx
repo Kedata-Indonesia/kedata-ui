@@ -18,6 +18,7 @@ export const ColorModeButton = () => {
   return (
     <IconButton
       onClick={handleClick}
+      aria-label="Toggle color mode"
       variant="ghost"
       size={{ base: 'md', md: 'sm' }}
       css={{

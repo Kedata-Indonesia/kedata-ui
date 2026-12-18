@@ -20,11 +20,13 @@ export default function Home() {
         pointerEvents="none"
       />
       <Navbar />
-      <Hero />
-      <Highlights />
-      <Showcases />
-      <Universe />
-      <Community />
+      <main>
+        <Hero />
+        <Highlights />
+        <Showcases />
+        <Universe />
+        <Community />
+      </main>
       <Footer />
     </Box>
   )
