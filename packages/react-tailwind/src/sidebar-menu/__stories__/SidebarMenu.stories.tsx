@@ -57,17 +57,35 @@ const toggleClass = [
   'dark:text-dark-300 dark:hover:bg-dark-700',
 ].join(' ')
 
-const miniClassNames: NonNullable<SidebarMenuProps['classNames']> = {
-  trigger: 'mx-auto size-10 justify-center p-0',
-  itemLabel: 'hidden',
-  itemBadge: 'hidden',
-  itemIndicator: 'hidden',
-  collapse: 'hidden',
-  group: 'hidden',
-}
+const brandClass = [
+  'overflow-hidden whitespace-nowrap text-sm font-semibold',
+  'transition-[max-width,opacity] duration-200',
+].join(' ')
+
+const menuClassNames = (collapsed: boolean): NonNullable<SidebarMenuProps['classNames']> => ({
+  trigger: [
+    'transition-[width,height,padding,gap] duration-200',
+    collapsed ? 'mx-auto size-10 justify-center gap-0 p-0' : '',
+  ].join(' '),
+  itemLabel: [
+    'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemBadge: [
+    'overflow-hidden transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemIndicator: [
+    'overflow-hidden transition-[max-width,opacity,transform] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  collapse: collapsed ? '!grid-rows-[0fr] !opacity-0 !invisible' : '',
+})
+
+const miniClassNames = menuClassNames(true)
 
 const Logo = ({ compact = false }: { compact?: boolean }) => (
-  <div className="flex items-center gap-2">
+  <div className={`flex items-center transition-[gap] duration-200 ${compact ? 'gap-0' : 'gap-2'}`}>
     <span
       className={[
         'flex size-8 shrink-0 items-center justify-center rounded-lg',
@@ -77,7 +95,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => (
     >
       K
     </span>
-    {!compact && <span className="text-sm font-semibold">Kedata</span>}
+    <span className={[brandClass, compact ? 'max-w-0 opacity-0' : 'max-w-40 opacity-100'].join(' ')}>Kedata</span>
   </div>
 )
 
@@ -115,7 +133,7 @@ const ToggleMiniDemo = () => {
   const [collapsed, setCollapsed] = useState(false)
 
   return (
-    <div className={`${panelClass} ${collapsed ? 'w-20 p-2' : 'w-64 p-3'} transition-[width] duration-200`}>
+    <div className={`${panelClass} ${collapsed ? 'w-20 p-2' : 'w-64 p-3'} transition-[width,padding] duration-200`}>
       <div className={`${collapsed ? 'mb-2' : 'mb-3'} flex h-10 items-center`}>
         <Logo compact={collapsed} />
       </div>
@@ -127,12 +145,7 @@ const ToggleMiniDemo = () => {
       >
         <KiCheveronLeftOutline className={`size-4 transition-transform ${collapsed ? 'rotate-180' : ''}`} />
       </button>
-      <SidebarMenu
-        items={items}
-        activeId="home"
-        defaultOpenIds={['settings']}
-        classNames={collapsed ? miniClassNames : undefined}
-      />
+      <SidebarMenu items={items} activeId="home" defaultOpenIds={['settings']} classNames={menuClassNames(collapsed)} />
     </div>
   )
 }

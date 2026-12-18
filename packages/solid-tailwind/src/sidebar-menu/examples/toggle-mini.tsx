@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js'
-import { SidebarMenu, type SidebarMenuProps } from '@kedataindo/solid-tailwind'
+import { SidebarMenu } from '@kedataindo/solid-tailwind'
 import {
   KiCheveronLeftOutline,
   KiHomeSolid,
@@ -39,23 +39,39 @@ const items = [
   },
 ]
 
-const miniClassNames: NonNullable<SidebarMenuProps['classNames']> = {
-  trigger: 'mx-auto size-10 justify-center p-0',
-  itemLabel: 'hidden',
-  itemBadge: 'hidden',
-  itemIndicator: 'hidden',
-  collapse: 'hidden',
-  group: 'hidden',
-}
+const brandClass = [
+  'overflow-hidden whitespace-nowrap text-sm font-semibold',
+  'transition-[max-width,opacity] duration-200',
+].join(' ')
+
+const menuClassNames = (collapsed: boolean) => ({
+  trigger: [
+    'transition-[width,height,padding,gap] duration-200',
+    collapsed ? 'mx-auto size-10 justify-center gap-0 p-0' : '',
+  ].join(' '),
+  itemLabel: [
+    'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemBadge: [
+    'overflow-hidden transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemIndicator: [
+    'overflow-hidden transition-[max-width,opacity,transform] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  collapse: collapsed ? '!grid-rows-[0fr] !opacity-0 !invisible' : '',
+})
 
 export function Demo() {
   const [collapsed, setCollapsed] = createSignal(false)
 
   return (
     <div class={`${panelClass} ${collapsed() ? 'w-20 p-2' : 'w-64 p-3'}`}>
-      <div class={`flex h-10 items-center gap-2 ${collapsed() ? 'mb-2' : 'mb-3'}`}>
+      <div class={`flex h-10 items-center transition-[gap] duration-200 ${collapsed() ? 'mb-2 gap-0' : 'mb-3 gap-2'}`}>
         <span class={`${logoMarkClass} shrink-0`}>K</span>
-        {!collapsed() && <span class="text-sm font-semibold">Kedata</span>}
+        <span class={[brandClass, collapsed() ? 'max-w-0 opacity-0' : 'max-w-40 opacity-100'].join(' ')}>Kedata</span>
       </div>
       <button
         type="button"
@@ -69,7 +85,7 @@ export function Demo() {
         items={items}
         activeId="home"
         defaultOpenIds={['settings']}
-        classNames={collapsed() ? miniClassNames : undefined}
+        classNames={menuClassNames(collapsed())}
       />
     </div>
   )

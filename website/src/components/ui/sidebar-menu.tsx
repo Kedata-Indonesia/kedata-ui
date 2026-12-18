@@ -121,8 +121,8 @@ const SidebarMenuRow = (props: ItemProps) => {
           {content}
         </button>
       )}
-      {hasChildren && !mini && (
-        <div className={collapseClass} data-open={isOpen} aria-hidden={!isOpen}>
+      {hasChildren && (
+        <div className={collapseClass} data-open={!mini && isOpen} aria-hidden={!isOpen || mini}>
           <ul className={groupClass}>
             {children.map((child) => (
               <SidebarMenuRow

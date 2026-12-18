@@ -50,7 +50,9 @@ export const SidebarMenuDemo = (props: SidebarMenuDemoProps) => {
         <div className={headerClass}>
           <div className={logoClass} data-mini={mini}>
             <span className={logoMarkClass}>K</span>
-            {!mini && <span className={brandClass}>Kedata</span>}
+            <span className={brandClass} data-mini={mini}>
+              Kedata
+            </span>
           </div>
         </div>
       )}

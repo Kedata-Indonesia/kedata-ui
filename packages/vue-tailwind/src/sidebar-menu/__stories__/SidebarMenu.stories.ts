@@ -58,17 +58,35 @@ const toggleClass = [
   'dark:text-dark-300 dark:hover:bg-dark-700',
 ].join(' ')
 
-const miniClassNames: NonNullable<SidebarMenuProps['classNames']> = {
-  trigger: 'mx-auto size-10 justify-center p-0',
-  itemLabel: 'hidden',
-  itemBadge: 'hidden',
-  itemIndicator: 'hidden',
-  collapse: 'hidden',
-  group: 'hidden',
-}
+const brandClass = [
+  'overflow-hidden whitespace-nowrap text-sm font-semibold',
+  'transition-[max-width,opacity] duration-200',
+].join(' ')
+
+const menuClassNames = (collapsed: boolean): NonNullable<SidebarMenuProps['classNames']> => ({
+  trigger: [
+    'transition-[width,height,padding,gap] duration-200',
+    collapsed ? 'mx-auto size-10 justify-center gap-0 p-0' : '',
+  ].join(' '),
+  itemLabel: [
+    'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemBadge: [
+    'overflow-hidden transition-[max-width,opacity] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  itemIndicator: [
+    'overflow-hidden transition-[max-width,opacity,transform] duration-200',
+    collapsed ? 'max-w-0 opacity-0' : 'max-w-full opacity-100',
+  ].join(' '),
+  collapse: collapsed ? '!grid-rows-[0fr] !opacity-0 !invisible' : '',
+})
+
+const miniClassNames = menuClassNames(true)
 
 const logo = (compact = false) =>
-  h('div', { class: 'flex items-center gap-2' }, [
+  h('div', { class: `flex items-center transition-[gap] duration-200 ${compact ? 'gap-0' : 'gap-2'}` }, [
     h(
       'span',
       {
@@ -80,7 +98,13 @@ const logo = (compact = false) =>
       },
       'K',
     ),
-    ...(compact ? [] : [h('span', { class: 'text-sm font-semibold' }, 'Kedata')]),
+    h(
+      'span',
+      {
+        class: [brandClass, compact ? 'max-w-0 opacity-0' : 'max-w-40 opacity-100'].join(' '),
+      },
+      'Kedata',
+    ),
   ])
 
 const Base: StoryObj<typeof SidebarMenu> = {
@@ -137,7 +161,7 @@ export const ToggleMini: StoryObj<typeof SidebarMenu> = {
         h(
           'div',
           {
-            class: `${panelClass} ${collapsed.value ? 'w-20 p-2' : 'w-64 p-3'} transition-[width] duration-200`,
+            class: `${panelClass} ${collapsed.value ? 'w-20 p-2' : 'w-64 p-3'} transition-[width,padding] duration-200`,
           },
           [
             h(
@@ -167,7 +191,7 @@ export const ToggleMini: StoryObj<typeof SidebarMenu> = {
               items,
               activeId: 'home',
               defaultOpenIds: ['settings'],
-              classNames: collapsed.value ? miniClassNames : undefined,
+              classNames: menuClassNames(collapsed.value),
             }),
           ],
         )

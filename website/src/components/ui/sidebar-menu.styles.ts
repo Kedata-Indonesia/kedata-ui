@@ -29,7 +29,8 @@ export const logoClass = css({
   flex: '1',
   alignItems: 'center',
   gap: '2',
-  '&[data-mini=true]': { justifyContent: 'center' },
+  transition: 'gap 200ms ease, padding-left 200ms ease',
+  '&[data-mini=true]': { pl: '4', gap: '0' },
 })
 
 export const logoMarkClass = css({
@@ -47,10 +48,16 @@ export const logoMarkClass = css({
 })
 
 export const brandClass = css({
-  truncate: true,
+  minW: '0',
+  maxW: 'full',
+  overflow: 'hidden',
+  whiteSpace: 'nowrap',
   fontSize: 'sm',
   fontWeight: 'semibold',
   color: 'fg.default',
+  opacity: '1',
+  transition: 'max-width 200ms ease, opacity 200ms ease',
+  '&[data-mini=true]': { maxW: '0', opacity: '0' },
 })
 
 export const toggleClass = css({
@@ -138,7 +145,7 @@ export const triggerClass = css({
   fontSize: 'sm',
   color: 'fg.default',
   cursor: 'pointer',
-  transition: 'background-color 150ms ease, color 150ms ease',
+  transition: 'background-color 150ms ease, color 150ms ease, gap 200ms ease, width 200ms ease, padding 200ms ease',
   _hover: { bg: 'bg.subtle' },
   '&[data-active=true]': { bg: 'bg.muted', fontWeight: 'semibold' },
   '&[data-active=true]:hover': { bg: 'bg.muted' },
@@ -165,24 +172,35 @@ export const iconClass = css({
   '& > svg': { w: 'full', h: 'full' },
 })
 export const labelClass = css({
+  minW: '0',
+  maxW: 'full',
   flex: '1',
   truncate: true,
-  '&[data-mini=true]': { display: 'none' },
+  opacity: '1',
+  transition: 'max-width 200ms ease, opacity 200ms ease',
+  '&[data-mini=true]': { maxW: '0', opacity: '0' },
 })
 export const badgeClass = css({
   ml: 'auto',
+  maxW: 'full',
+  overflow: 'hidden',
   px: '2',
   py: '0.5',
   borderRadius: 'full',
   bg: 'bg.muted',
   fontSize: 'xs',
-  '&[data-mini=true]': { display: 'none' },
+  opacity: '1',
+  transition: 'max-width 200ms ease, opacity 200ms ease',
+  '&[data-mini=true]': { maxW: '0', px: '0', ml: '0', opacity: '0' },
 })
 export const indicatorClass = css({
   w: '4',
   h: '4',
-  transition: 'transform 150ms',
-  '&[data-mini=true]': { display: 'none' },
+  maxW: '4',
+  overflow: 'hidden',
+  opacity: '1',
+  transition: 'transform 150ms, max-width 200ms ease, opacity 200ms ease',
+  '&[data-mini=true]': { maxW: '0', opacity: '0' },
 })
 
 export const bottomClass = css({
