@@ -1,6 +1,6 @@
 {
   "name": "@kedataindo/slots",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "type": "module",
   "license": "MIT",
   "publishConfig": {
@@ -230,7 +230,7 @@
     }
   },
   "dependencies": {
-    "@kedataindo/tailwind": "0.4.3",
+    "@kedataindo/tailwind": "0.4.4",
     "tailwind-variants": "^0.2.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.3.0"

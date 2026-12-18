@@ -1,3 +1,21 @@
+## 0.4.4 (2026-12-18)
+
+### 🚀 Features
+
+- **blog:** load blog content from CMS delivery API ([462a3ed5](https://github.com/Kedata-Indonesia/kedata-ui/commit/462a3ed5))
+- **date-picker:** open calendar on input field click ([61e5309e](https://github.com/Kedata-Indonesia/kedata-ui/commit/61e5309e))
+- **mcp:** enforce design system rules and theme setup ([e5548e9d](https://github.com/Kedata-Indonesia/kedata-ui/commit/e5548e9d))
+- **sidebar-menu:** add SidebarMenu component and audit_ui MCP tool ([50e17f5d](https://github.com/Kedata-Indonesia/kedata-ui/commit/50e17f5d))
+- **studio:** add custom form visual builder ([7f71f85b](https://github.com/Kedata-Indonesia/kedata-ui/commit/7f71f85b))
+
+### 🩹 Fixes
+
+- **blog:** replace and remove media with Ark UI references ([c43d59cb](https://github.com/Kedata-Indonesia/kedata-ui/commit/c43d59cb))
+
+### ❤️ Thank You
+
+- harasya @harasya
+
 ## 0.4.3 (2026-12-15)
 
 ### 🚀 Features
