@@ -4,31 +4,35 @@ title: Sidebar Menu
 description: A presentational vertical navigation menu with nested items, active states, icons, and badges.
 ---
 
-<ComponentPreview id="SidebarMenu" />
+<Example id="basic" preview="SidebarMenu" />
 
 ## Examples
 
 ### With Logo Header
 
-<ComponentPreview id="SidebarMenuLogo" />
+<Example id="logo" preview="SidebarMenuLogo" />
 
 ### Mini Sidebar
 
-<ComponentPreview id="SidebarMenuMini" />
+<Example id="mini" preview="SidebarMenuMini" />
 
 ### Toggle Mini Sidebar
 
-<ComponentPreview id="SidebarMenuToggleMini" />
+<Example id="toggle-mini" preview="SidebarMenuToggleMini" />
 
 ### Bottom Menu
 
-<ComponentPreview id="SidebarMenuBottom" />
+<Example id="bottom" preview="SidebarMenuBottom" />
+
+### Group Menu
+
+<Example id="group" preview="SidebarMenuGroup" />
 
 ## Usage
 
-The `SidebarMenu` component is available in the styled Tailwind packages:
-`@kedataindo/react-tailwind`, `@kedataindo/vue-tailwind`, and `@kedataindo/solid-tailwind`.
-It is config-driven, with no built-in router or data fetching.
+The `SidebarMenu` component is available in the styled Tailwind packages: `@kedataindo/react-tailwind`,
+`@kedataindo/vue-tailwind`, and `@kedataindo/solid-tailwind`. It is config-driven, with no built-in router or data
+fetching.
 
 ### React
 
@@ -50,14 +54,7 @@ const items = [
 ]
 
 export function Example() {
-  return (
-    <SidebarMenu
-      items={items}
-      activeId="home"
-      defaultOpenIds={['settings']}
-      onSelect={(item) => console.log(item.id)}
-    />
-  )
+  return <SidebarMenu items={items} activeId="home" defaultOpenIds={['settings']} />
 }
 ```
 
@@ -108,14 +105,7 @@ const items = [
 ]
 
 export function Example() {
-  return (
-    <SidebarMenu
-      items={items}
-      activeId="home"
-      defaultOpenIds={['settings']}
-      onSelect={(item) => console.log(item.id)}
-    />
-  )
+  return <SidebarMenu items={items} activeId="home" defaultOpenIds={['settings']} />
 }
 ```
 
@@ -132,29 +122,29 @@ export function Example() {
 
 ### Props
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `items` | `SidebarMenuItem[]` | Menu items, optionally with nested `children`. |
-| `activeId` | `string` | ID of the active item. |
-| `openIds` | `string[]` | Controlled list of expanded parent item IDs. |
-| `defaultOpenIds` | `string[]` | Initial expanded parent item IDs for uncontrolled mode. |
-| `onSelect` | `(item) => void` | Called when a leaf item is selected. |
-| `onOpenChange` | `(openIds) => void` | Called when nested expansion changes. |
-| `ariaLabel` | `string` | Accessible label for the root navigation landmark. |
-| `colorPalette` | `ColorPalette` | Palette used for active and hover styles. |
-| `classNames` | `SidebarMenuClassNames` | Per-part class overrides for slots. |
-| `className` / `class` | `string` | Class applied to the root element. |
+| Prop                  | Type                    | Description                                             |
+| --------------------- | ----------------------- | ------------------------------------------------------- |
+| `items`               | `SidebarMenuItem[]`     | Menu items, optionally with nested `children`.          |
+| `activeId`            | `string`                | ID of the active item.                                  |
+| `openIds`             | `string[]`              | Controlled list of expanded parent item IDs.            |
+| `defaultOpenIds`      | `string[]`              | Initial expanded parent item IDs for uncontrolled mode. |
+| `onSelect`            | `(item) => void`        | Called when a leaf item is selected.                    |
+| `onOpenChange`        | `(openIds) => void`     | Called when nested expansion changes.                   |
+| `ariaLabel`           | `string`                | Accessible label for the root navigation landmark.      |
+| `colorPalette`        | `ColorPalette`          | Palette used for active and hover styles.               |
+| `classNames`          | `SidebarMenuClassNames` | Per-part class overrides for slots.                     |
+| `className` / `class` | `string`                | Class applied to the root element.                      |
 
 ### Item Shape
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Unique item identifier. |
-| `label` | `ReactNode \| JSX.Element \| string` | Item text (React/Solid accept nodes, Vue accepts string). |
-| `icon` | `Component` | Optional leading icon. |
-| `href` | `string` | Renders a leaf item as a link. |
-| `badge` | `string \| number` | Optional trailing badge. |
-| `active` | `boolean` | Per-item active override. |
-| `disabled` | `boolean` | Prevents selection and expansion. |
-| `children` | `SidebarMenuItem[]` | Nested items. |
-| `onClick` | `() => void` | Per-item click callback. |
+| Field      | Type                                 | Description                                               |
+| ---------- | ------------------------------------ | --------------------------------------------------------- |
+| `id`       | `string`                             | Unique item identifier.                                   |
+| `label`    | `ReactNode \| JSX.Element \| string` | Item text (React/Solid accept nodes, Vue accepts string). |
+| `icon`     | `Component`                          | Optional leading icon.                                    |
+| `href`     | `string`                             | Renders a leaf item as a link.                            |
+| `badge`    | `string \| number`                   | Optional trailing badge.                                  |
+| `active`   | `boolean`                            | Per-item active override.                                 |
+| `disabled` | `boolean`                            | Prevents selection and expansion.                         |
+| `children` | `SidebarMenuItem[]`                  | Nested items.                                             |
+| `onClick`  | `() => void`                         | Per-item click callback.                                  |

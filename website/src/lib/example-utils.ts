@@ -125,6 +125,19 @@ export const getAllComponents = async (framework: string): Promise<string[]> => 
     } catch {
       // No providers directory
     }
+
+    // Tailwind-only components live in packages/<framework>-tailwind/src/<component>/examples.
+    const tailwindBasePath = join(getRepoRoot(), 'packages', `${framework}-tailwind`, getSrcPath())
+    const tailwindDirs = await readdir(tailwindBasePath, { withFileTypes: true })
+    for (const dir of tailwindDirs) {
+      if (!dir.isDirectory()) continue
+      try {
+        await readdir(join(tailwindBasePath, dir.name, 'examples'))
+        components.add(dir.name)
+      } catch {
+        // No examples directory, skip
+      }
+    }
   } catch (error) {
     console.error('Error reading components:', error)
   }
@@ -132,32 +145,47 @@ export const getAllComponents = async (framework: string): Promise<string[]> => 
   return Array.from(components).sort()
 }
 
+const getExampleDirs = (framework: string, component: string) => {
+  const srcPath = getSrcPath()
+  return [
+    join(getPackageBasePath(framework), getExamplePath(component)),
+    join(getRepoRoot(), 'packages', `${framework}-tailwind`, srcPath, component, 'examples'),
+  ]
+}
+
 export const getComponentExamples = async (framework: string, component: string): Promise<string[]> => {
-  const basePath = getPackageBasePath(framework)
-  const examplePath = getExamplePath(component)
   const extension = getFrameworkExtension(framework)
 
-  const fullPath = join(basePath, examplePath)
-
-  try {
-    const files = await readdir(fullPath)
-    return files
-      .filter((file) => file.endsWith(`.${extension}`))
-      .map((file) => file.replace(`.${extension}`, ''))
-      .sort()
-  } catch {
-    return []
+  for (const fullPath of getExampleDirs(framework, component)) {
+    try {
+      const files = await readdir(fullPath)
+      const examples = files
+        .filter((file) => file.endsWith(`.${extension}`))
+        .map((file) => file.replace(`.${extension}`, ''))
+        .sort()
+      if (examples.length > 0) return examples
+    } catch {
+      // Try the next package layout.
+    }
   }
+
+  return []
 }
 
 export const readExampleFile = async (framework: string, component: string, exampleId: string): Promise<string> => {
   const extension = getFrameworkExtension(framework)
-  const examplePath = getExamplePath(component)
-  const basePath = getPackageBasePath(framework)
   const fileName = `${exampleId}.${extension}`
-  const fullPath = join(basePath, examplePath, fileName)
+  let lastError: unknown
 
-  return await readFile(fullPath, 'utf-8')
+  for (const dir of getExampleDirs(framework, component)) {
+    try {
+      return await readFile(join(dir, fileName), 'utf-8')
+    } catch (error) {
+      lastError = error
+    }
+  }
+
+  throw lastError
 }
 
 const STYLE_IMPORT_RE = /from '\.\/([\w-]+\.module\.css)'/g

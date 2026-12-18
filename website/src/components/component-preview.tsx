@@ -3,6 +3,7 @@ import { Flex } from 'styled-system/jsx'
 
 interface Props {
   id: string
+  embedded?: boolean
 }
 
 function dashCase(string: string) {
@@ -10,7 +11,7 @@ function dashCase(string: string) {
 }
 
 export const ComponentPreview = (props: Props) => {
-  const { id } = props
+  const { id, embedded = false } = props
 
   const Demo = useMemo(() => {
     return lazy(() =>
@@ -31,9 +32,9 @@ export const ComponentPreview = (props: Props) => {
         borderRadius="lg"
         borderWidth="1px"
         width="full"
-        overflow={id === 'NavigationMenu' ? 'visible' : 'hidden'}
-        className="not-prose"
-        my="12"
+        overflow={id === 'NavigationMenu' || id.startsWith('SidebarMenu') ? 'visible' : 'hidden'}
+        className="not-prose example-preview-scope"
+        my={embedded ? '0' : '12'}
       >
         <Flex justify="center" align="center" flex="1" p={{ base: '4', md: '6' }} style={{ width: '100%' }}>
           <Suspense fallback={<div>Loading...</div>}>

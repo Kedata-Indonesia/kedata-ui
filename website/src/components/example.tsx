@@ -9,12 +9,26 @@ import { getFramework } from '~/lib/frameworks'
 import { getRepoRoot } from '~/lib/repo-root'
 import { getServerContext } from '~/lib/server-context'
 import { CollapsibleCode } from './collapsible-code'
+import { ComponentPreview } from './component-preview'
 import { ExampleCodeTabs } from './example-code'
 import { ExamplePreview } from './example-preview'
 
 interface Props {
   id: string
   component?: string
+  preview?: string
+}
+
+// ponytail: tailwind-only components have no headless preview registry; map to docs demos.
+const COMPONENT_PREVIEWS: Record<string, Record<string, string>> = {
+  'sidebar-menu': {
+    basic: 'SidebarMenu',
+    logo: 'SidebarMenuLogo',
+    mini: 'SidebarMenuMini',
+    'toggle-mini': 'SidebarMenuToggleMini',
+    bottom: 'SidebarMenuBottom',
+    group: 'SidebarMenuGroup',
+  },
 }
 
 export const Example = async (props: Props) => {
@@ -24,11 +38,16 @@ export const Example = async (props: Props) => {
   const framework = await getFramework()
   const { code, lang, localFiles } = await fetchFrameworkCode(framework, component, props.id)
   const cssModules = await fetchCssModulesFromCode(code)
-  const hasPreview = component ? exampleExists(component, props.id) : false
+  const preview = props.preview ?? (component ? COMPONENT_PREVIEWS[component]?.[props.id] : undefined)
+  const hasPreview = !preview && component ? exampleExists(component, props.id) : false
 
   return (
     <Stack gap="0" className={cx('not-prose', css({ '& > .example-preview-scope': { borderBottomRadius: '0' } }))}>
-      {hasPreview && component && <ExamplePreview component={component} example={props.id} />}
+      {preview ? (
+        <ComponentPreview id={preview} embedded />
+      ) : (
+        hasPreview && component && <ExamplePreview component={component} example={props.id} />
+      )}
       <CollapsibleCode>
         <ExampleCodeTabs
           code={code}
@@ -100,8 +119,7 @@ const LOCAL_IMPORT_RE = /from\s+['"](\.\/[\w./-]+)['"]/g
  * Showing only the entry file would hide the part that matters, so follow those imports
  * and return each one to render as its own tab.
  */
-const readLocalFiles = async (framework: string, component: string, entryCode: string) => {
-  const dir = join(getRepoRoot(), 'packages', framework, getSrcPath(), getExamplePath(component))
+const readLocalFiles = async (dir: string, entryCode: string) => {
   const files: Record<string, string> = {}
 
   const visit = async (code: string, depth: number) => {
@@ -129,19 +147,27 @@ export const frameworkExample = async (
   framework: string,
   component: string,
   id: string,
-): Promise<{ code: string; extension: string }> => {
+): Promise<{ code: string; extension: string; dir: string }> => {
   const extension = getExtension(framework)
-  const examplePath = getExamplePath(component)
-  const srcPath = getSrcPath()
-
   const fileName = [id, extension].join('.')
+  const dirs = [
+    join(getRepoRoot(), 'packages', framework, getSrcPath(), getExamplePath(component)),
+    join(getRepoRoot(), 'packages', `${framework}-tailwind`, 'src', component, 'examples'),
+  ]
 
-  const content = await readFile(
-    join(getRepoRoot(), 'packages', framework, srcPath, examplePath, fileName),
-    'utf-8',
-  ).catch(() => 'Example not found')
+  let content = 'Example not found'
+  let dir = dirs[0]
+  for (const candidate of dirs) {
+    try {
+      content = await readFile(join(candidate, fileName), 'utf-8')
+      dir = candidate
+      break
+    } catch {
+      // Try the next package layout.
+    }
+  }
 
-  return { code: cleanExampleCode(content), extension }
+  return { code: cleanExampleCode(content), extension, dir }
 }
 
 const fetchFrameworkCode = async (
@@ -151,8 +177,8 @@ const fetchFrameworkCode = async (
 ): Promise<{ code: string; lang: SupportedLang; localFiles: Record<string, string> }> => {
   if (!component) return { code: 'Example not found', lang: 'tsx', localFiles: {} }
 
-  const { code, extension } = await frameworkExample(framework, component, id)
-  const localFiles = await readLocalFiles(framework, component, code)
+  const { code, extension, dir } = await frameworkExample(framework, component, id)
+  const localFiles = await readLocalFiles(dir, code)
   return { code, lang: extension as SupportedLang, localFiles }
 }
 

@@ -11,7 +11,7 @@ export const panelClass = css({
   borderWidth: '1px',
   borderColor: 'border.subtle',
   borderRadius: 'l3',
-  overflow: 'hidden',
+  overflow: 'visible',
   transition: 'width 200ms ease, padding 200ms ease',
   '&[data-mini=true]': { w: '20', p: '2', gap: '2' },
 })
@@ -56,7 +56,7 @@ export const brandClass = css({
 export const toggleClass = css({
   position: 'absolute',
   top: '50%',
-  left: '50%',
+  right: '0',
   zIndex: '1',
   display: 'flex',
   w: '8',
@@ -64,7 +64,7 @@ export const toggleClass = css({
   flexShrink: '0',
   alignItems: 'center',
   justifyContent: 'center',
-  transform: 'translate(-50%, -50%)',
+  transform: 'translate(50%, -50%)',
   borderWidth: '1px',
   borderColor: 'border.subtle',
   borderRadius: 'full',
@@ -76,6 +76,21 @@ export const toggleClass = css({
 })
 
 export const toggleIconClass = css({ w: '4', h: '4', transition: 'transform 200ms ease' })
+
+export const sectionClass = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '2',
+})
+
+export const sectionLabelClass = css({
+  px: '3',
+  fontSize: 'xs',
+  fontWeight: 'semibold',
+  letterSpacing: 'wider',
+  textTransform: 'uppercase',
+  color: 'fg.muted',
+})
 
 export const listClass = css({
   m: '0',
