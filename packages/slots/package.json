@@ -173,6 +173,11 @@
       "import": "./dist/select-picker.js",
       "require": "./dist/select-picker.cjs"
     },
+    "./sidebar-menu": {
+      "types": "./dist/sidebar-menu.d.ts",
+      "import": "./dist/sidebar-menu.js",
+      "require": "./dist/sidebar-menu.cjs"
+    },
     "./swal-alert": {
       "types": "./dist/swal-alert.d.ts",
       "import": "./dist/swal-alert.js",

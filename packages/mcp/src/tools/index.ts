@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { API_BASE } from '../lib/fetch.js'
 import type { Tool, ToolConfig } from '../lib/types.js'
+import { auditUiTool } from './audit-ui.js'
 import { getComponentPropsTool } from './get-component-props.js'
 import { getDesignRulesTool } from './get-design-rules.js'
 import { getDocsTool } from './get-docs.js'
@@ -25,6 +26,7 @@ const tools: Tool[] = [
   listThemesTool,
   getThemeTool,
   getSetupOptionsTool,
+  auditUiTool,
 ]
 
 const registeredToolCache = new Map<string, Tool>()

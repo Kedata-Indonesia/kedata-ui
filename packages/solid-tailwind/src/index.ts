@@ -79,3 +79,5 @@ export * from './use-color-palette'
 export * from './create-controlled-signal'
 
 export * from './create-dialog-holder'
+
+export * from './sidebar-menu'

@@ -73,6 +73,7 @@ export const sidebarConfig: SidebarGroupConfig[] = [
       { id: 'scroll-area' },
       { id: 'segment-group' },
       { id: 'select' },
+      { id: 'sidebar-menu' },
       { id: 'signature-pad' },
       { id: 'slider' },
       { id: 'splitter' },

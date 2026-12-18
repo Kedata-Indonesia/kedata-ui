@@ -35,6 +35,7 @@ import type {
   ErrorMessageClassNames,
   PinInputClassNames,
   DatePickerClassNames,
+  SidebarMenuClassNames,
 } from '@kedataindo/slots'
 
 export type ClassNamesContextValue = {
@@ -46,6 +47,7 @@ export type ClassNamesContextValue = {
   Label?: LabelClassNames
   Badge?: BadgeClassNames
   DatePicker?: DatePickerClassNames
+  SidebarMenu?: SidebarMenuClassNames
   ErrorList?: ErrorListClassNames
   ErrorMessage?: ErrorMessageClassNames
   DataTable?: DataTableClassNames

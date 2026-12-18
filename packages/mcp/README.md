@@ -24,6 +24,8 @@ across React, Vue, and Solid.js frameworks.
 - `styling_guide` - Get CSS variables and data attributes for styling
 - `search_docs` - Search documentation pages by keyword
 - `get_docs` - Get full markdown documentation for a page slug
+- `audit_ui` - Audit UI files for generic AI slop, layout anti-patterns, and contrast/focus/a11y issues via
+  unslop-anything (needs the skill installed or `UNSLOP_DETECT_PATH` set)
 
 ## Setup
 

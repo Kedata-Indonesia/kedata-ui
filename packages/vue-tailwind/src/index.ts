@@ -67,3 +67,5 @@ export * from './color-input/index.types'
 export { fadeTransitionProps } from './animate-state-preset'
 export { default as animateStatePreset } from './animate-state-preset'
 export { default as FadeTransition } from './FadeTransition.vue'
+
+export * from './sidebar-menu'

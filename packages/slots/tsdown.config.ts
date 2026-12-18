@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown';
+import { defineConfig } from 'tsdown'
 
 export default defineConfig({
   entry: {
@@ -26,6 +26,7 @@ export default defineConfig({
     input: 'src/input/index.ts',
     label: 'src/label/index.ts',
     menu: 'src/menu/index.ts',
+    'sidebar-menu': 'src/sidebar-menu/index.ts',
     pagination: 'src/pagination/index.ts',
     'password-input': 'src/password-input/index.ts',
     popover: 'src/popover/index.ts',
@@ -50,4 +51,4 @@ export default defineConfig({
   clean: true,
   external: ['hex-rgb', 'tailwind-merge', 'tailwind-variants', 'clsx'],
   target: 'es2021',
-});
+})

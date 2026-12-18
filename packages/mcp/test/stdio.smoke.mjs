@@ -3,6 +3,16 @@
 // Run: node test/stdio.smoke.mjs
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const detectorDir = mkdtempSync(join(tmpdir(), 'kedata-mcp-smoke-'))
+const fakeDetector = join(detectorDir, 'detect.js')
+writeFileSync(
+  fakeDetector,
+  'process.stdout.write(JSON.stringify({version:1,filesScanned:1,unreadable:[],skipped:[],findings:[]}))',
+)
 
 const INIT = {
   jsonrpc: '2.0',
@@ -18,7 +28,11 @@ const INIT = {
 const run = (apiBase, calls) =>
   new Promise((resolve) => {
     const child = spawn(process.execPath, ['dist/stdio.js'], {
-      env: { ...process.env, KEDATA_MCP_API_BASE: apiBase },
+      env: {
+        ...process.env,
+        KEDATA_MCP_API_BASE: apiBase,
+        UNSLOP_DETECT_PATH: fakeDetector,
+      },
       stdio: ['pipe', 'pipe', 'pipe'],
     })
     const startedAt = Date.now()
@@ -78,16 +92,38 @@ const byId = (replies, id) => replies.find((r) => r.id === id)
       method: 'tools/call',
       params: { name: 'get_theme', arguments: { id: 'violet' } },
     },
+    {
+      jsonrpc: '2.0',
+      id: 7,
+      method: 'tools/call',
+      params: { name: 'audit_ui', arguments: { paths: ['src/tools/get-design-rules.ts'] } },
+    },
+    {
+      jsonrpc: '2.0',
+      id: 8,
+      method: 'tools/call',
+      params: { name: 'audit_ui', arguments: { paths: ['./does-not-exist-audit-target'] } },
+    },
   ])
 
   assert.equal(byId(replies, 1)?.result?.serverInfo?.name, 'kedata-ui', 'initialize harus sukses')
-  assert.equal(byId(replies, 2)?.result?.tools?.length, 11, 'semua 11 tool harus terdaftar')
+  assert.equal(byId(replies, 2)?.result?.tools?.length, 12, 'semua 12 tool harus terdaftar')
+  assert.ok(
+    byId(replies, 2)?.result?.tools?.some((t) => t.name === 'audit_ui'),
+    'audit_ui harus terdaftar',
+  )
   assert.equal(byId(replies, 3)?.result?.isError, true, 'tool call harus balik isError, bukan crash')
   const setup = byId(replies, 4)?.result?.content?.[0]?.text ?? ''
   assert.match(setup, /"frameworks"/, 'get_setup_options harus jalan tanpa API')
   assert.match(byId(replies, 5)?.result?.content?.[0]?.text ?? '', /Color Tokens are Law/, 'get_design_rules embedded')
   const theme = byId(replies, 6)?.result?.content?.[1]?.text ?? ''
   assert.match(theme, /--tw-color-palette-500-rgb: 139, 92, 246;/, 'get_theme harus generate CSS RGB')
+  const auditOk = byId(replies, 7)?.result
+  assert.notEqual(auditOk?.isError, true, 'audit_ui pada file valid harus sukses offline')
+  const auditJson = JSON.parse(auditOk?.content?.[0]?.text ?? '{}')
+  assert.equal(auditJson.filesScanned, 1, 'audit_ui harus memindai 1 file')
+  assert.equal(typeof auditJson.passed, 'boolean', 'audit_ui harus mengembalikan status passed')
+  assert.equal(byId(replies, 8)?.result?.isError, true, 'audit_ui pada path kosong harus balik isError')
   assert.equal(code, 0, `proses harus keluar normal, dapat ${code}: ${err}`)
   assert.match(err, /Kedata API unreachable at .*127\.0\.0\.1:9999/, 'ctx gagal harus dilaporkan di stderr')
   console.log('ok: API mati -> initialize + tools/list jalan, tool call isError')
@@ -112,3 +148,5 @@ const byId = (replies, id) => replies.find((r) => r.id === id)
   assert.equal(code, 0)
   console.log(`ok: host blackhole -> initialize ${at[1]}ms, tool error ${at[2]}ms, bukan hang`)
 }
+
+rmSync(detectorDir, { recursive: true, force: true })

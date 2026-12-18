@@ -26,6 +26,7 @@ export const server = new McpServer(
       '   (auto-detect from package.json) when the user says to auto-detect.',
       '8. After the user chooses, call get_theme for the palette CSS and pass the chosen',
       '   framework to component tools.',
+      '9. After generating or modifying UI code, run audit_ui on changed paths to catch UX/a11y/slop issues.',
     ].join('\n'),
   },
 )

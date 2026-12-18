@@ -36,6 +36,7 @@ import type { ChatBubbleBaseProps } from '../chat-bubble'
 import type { ErrorMessageBaseProps } from '../error-message'
 import type { PinInputBaseProps } from '../pin-input'
 import type { DatePickerBaseProps } from '../date-picker'
+import type { SidebarMenuBaseProps } from '../sidebar-menu'
 
 export type BasePropsContextValue = {
   Avatar?: AvatarBaseProps
@@ -43,6 +44,7 @@ export type BasePropsContextValue = {
   Label?: LabelBaseProps
   Badge?: BadgeBaseProps
   DatePicker?: DatePickerBaseProps
+  SidebarMenu?: SidebarMenuBaseProps
   ErrorList?: ErrorListBaseProps
   ErroMessage?: ErrorMessageBaseProps
   DataTable?: DataTableBaseProps
